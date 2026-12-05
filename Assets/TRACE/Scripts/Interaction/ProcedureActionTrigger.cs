@@ -1,20 +1,46 @@
 using Trace.Core;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace Trace.Interaction
 {
     /// <summary>
-    /// Inspector-friendly bridge: call Trigger() from any XR interactable event
-    /// (for example XRSimpleInteractable > Select Entered) to report an action.
-    /// Used for the entry log, PPE station, glove bin and the Submit button.
+    /// Reports a procedure action when the object on this GameObject is selected
+    /// (pointed at and trigger/grip pressed). Used for the entry log, PPE items,
+    /// the glove bin and the case tablet.
     /// </summary>
     public class ProcedureActionTrigger : MonoBehaviour
     {
-        [SerializeField] ProcedureAction m_Action = ProcedureAction.SignEntryLog;
-        [SerializeField] EvidenceItem m_Item;
-        [SerializeField] PackagingType m_Packaging = PackagingType.None;
-        [Tooltip("Hide this object after a successful action (e.g. PPE picked up from the station).")]
-        [SerializeField] bool m_HideOnSuccess;
+        public ProcedureAction action = ProcedureAction.SignEntryLog;
+        public EvidenceItem item;
+        public PackagingType packaging = PackagingType.None;
+        [Tooltip("Hide this object after a successful action (e.g. mask picked up from the station).")]
+        public bool hideOnSuccess;
+
+        XRBaseInteractable m_Interactable;
+
+        void Awake()
+        {
+            m_Interactable = GetComponent<XRBaseInteractable>();
+        }
+
+        void OnEnable()
+        {
+            if (m_Interactable != null)
+                m_Interactable.selectEntered.AddListener(OnSelected);
+        }
+
+        void OnDisable()
+        {
+            if (m_Interactable != null)
+                m_Interactable.selectEntered.RemoveListener(OnSelected);
+        }
+
+        void OnSelected(SelectEnterEventArgs args)
+        {
+            Trigger();
+        }
 
         public void Trigger()
         {
@@ -24,8 +50,8 @@ namespace Trace.Interaction
                 return;
             }
 
-            bool accepted = ProcedureManager.Instance.TryAction(m_Action, m_Item, m_Packaging);
-            if (accepted && m_HideOnSuccess)
+            bool accepted = ProcedureManager.Instance.TryAction(action, item, packaging);
+            if (accepted && hideOnSuccess)
                 gameObject.SetActive(false);
         }
     }

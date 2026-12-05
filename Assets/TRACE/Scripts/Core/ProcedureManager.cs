@@ -22,17 +22,26 @@ namespace Trace.Core
 
         [Serializable] public class ActionEvent : UnityEvent<ProcedureAction, EvidenceItem> { }
         [Serializable] public class MistakeEvent : UnityEvent<MistakeType, string> { }
+        [Serializable] public class InfoEvent : UnityEvent<string> { }
 
         [Tooltip("Raised when an action is accepted as correct.")]
         public ActionEvent onCorrectAction = new ActionEvent();
         [Tooltip("Raised with the mistake and a short explanation for feedback UI and audio.")]
         public MistakeEvent onMistake = new MistakeEvent();
+        [Tooltip("Neutral guidance messages.")]
+        public InfoEvent onInfo = new InfoEvent();
         public UnityEvent onCaseSubmitted = new UnityEvent();
 
         public SimulationMode Mode => m_Mode;
+        public bool Started { get; private set; }
+        public bool Submitted { get; private set; }
         public bool LogSigned { get; private set; }
+        public PlayerPPE PPE => m_PPE;
         public IReadOnlyList<EvidenceItem> Evidence => m_Evidence;
         public ProcedureLogger EventLog { get; private set; }
+
+        float m_StartTime, m_EndTime;
+        public float ElapsedTime => !Started ? 0f : (Submitted ? m_EndTime : Time.time) - m_StartTime;
 
         void Awake()
         {
@@ -43,7 +52,16 @@ namespace Trace.Core
             }
             Instance = this;
             EventLog = GetComponent<ProcedureLogger>();
-            EventLog.BeginSession(m_Mode);
+            if (m_PPE == null) m_PPE = FindFirstObjectByType<PlayerPPE>();
+        }
+
+        void Start()
+        {
+            if (m_Evidence.Count == 0)
+            {
+                m_Evidence.AddRange(FindObjectsByType<EvidenceItem>(FindObjectsInactive.Exclude, FindObjectsSortMode.None));
+                m_Evidence.Sort((a, b) => string.CompareOrdinal(a.EvidenceId, b.EvidenceId));
+            }
         }
 
         void OnDestroy()
@@ -52,12 +70,39 @@ namespace Trace.Core
                 Instance = null;
         }
 
+        /// <summary>Start a session in the chosen mode (called by the mode panel).</summary>
+        public void BeginSession(SimulationMode mode)
+        {
+            if (Started)
+                return;
+            m_Mode = mode;
+            Started = true;
+            m_StartTime = Time.time;
+            EventLog.BeginSession(mode);
+            Info(mode == SimulationMode.Training
+                ? "Training mode: follow the hints. Wrong actions are blocked and explained."
+                : "Assessment mode: no hints. Mistakes are recorded for your report.");
+        }
+
+        public void Info(string message)
+        {
+            onInfo.Invoke(message);
+        }
+
         /// <summary>
         /// Try to perform an action. Returns true if the action takes effect.
         /// Training mode returns false for a broken rule; Assessment mode still returns true.
         /// </summary>
         public bool TryAction(ProcedureAction action, EvidenceItem item = null, PackagingType packaging = PackagingType.None)
         {
+            if (!Started)
+            {
+                Info("Choose Training or Assessment mode on the panel first.");
+                return false;
+            }
+            if (Submitted)
+                return false;
+
             var (mistake, reason) = Check(action, item, packaging);
 
             if (mistake != MistakeType.None)
@@ -81,6 +126,9 @@ namespace Trace.Core
         /// <summary>Called by EvidenceItem when the player grabs it.</summary>
         public void ReportHandled(EvidenceItem item)
         {
+            if (!Started || Submitted || item == null)
+                return;
+
             if (m_PPE != null && !m_PPE.HasGloves)
                 Flag(MistakeType.TouchedWithoutGloves, item, "Evidence was touched without gloves.");
             else if (m_PPE != null && !m_PPE.GlovesClean && m_PPE.GlovesLastHandled != item)
@@ -91,6 +139,16 @@ namespace Trace.Core
 
             if (m_PPE != null)
                 m_PPE.MarkHandled(item);
+        }
+
+        /// <summary>Record a mistake that does not come from TryAction (e.g. grabbing, over-powdering).</summary>
+        public void Flag(MistakeType mistake, EvidenceItem item, string reason, ProcedureAction action = ProcedureAction.HandleItem)
+        {
+            if (!Started || Submitted)
+                return;
+            EventLog.Record(action, item, mistake, reason);
+            onMistake.Invoke(mistake, reason);
+            ApplyMistakeConsequence(mistake, item);
         }
 
         // ----- Rules (see proposal Section 5: Prerequisite enforced) -----
@@ -106,6 +164,7 @@ namespace Trace.Core
             {
                 case ProcedureAction.SignEntryLog:
                 case ProcedureAction.ChangeGloves:
+                case ProcedureAction.HandleItem:
                     return Ok;
 
                 case ProcedureAction.PutOnGloves:
@@ -114,7 +173,7 @@ namespace Trace.Core
                     return LogSigned ? Ok : (MistakeType.EnteredWithoutSigningLog, "Sign the scene entry log first.");
 
                 case ProcedureAction.DiscoverItem:
-                    return ppeOn ? Ok : (MistakeType.TouchedWithoutGloves, "Put on gloves, mask and overshoes before entering the scene.");
+                    return ppeOn ? Ok : (MistakeType.TouchedWithoutGloves, "Put on gloves, mask and overshoes before searching the scene.");
 
                 case ProcedureAction.PlaceMarker:
                     return item.Discovered ? Ok : (MistakeType.StepOutOfOrder, "This item has not been found yet.");
@@ -123,9 +182,11 @@ namespace Trace.Core
                     return item.Marked ? Ok : (MistakeType.StepOutOfOrder, "Place a numbered marker before photographing.");
 
                 case ProcedureAction.PhotographMidRange:
+                    if (!item.Marked) return (MistakeType.StepOutOfOrder, "Place a numbered marker before photographing.");
                     return item.PhotoOverall ? Ok : (MistakeType.StepOutOfOrder, "Take the overall photograph first.");
 
                 case ProcedureAction.PhotographCloseUp:
+                    if (!item.Marked) return (MistakeType.StepOutOfOrder, "Place a numbered marker before photographing.");
                     return item.PhotoMidRange ? Ok : (MistakeType.CloseUpWithoutPriorPhotos, "Take the overall and mid-range photographs first.");
 
                 case ProcedureAction.DevelopPrint:
@@ -153,7 +214,7 @@ namespace Trace.Core
                     return item.PackagedIn != PackagingType.None ? Ok : (MistakeType.StepOutOfOrder, "Package the item before sealing.");
 
                 case ProcedureAction.SubmitCase:
-                    return AllFoundItemsSealed() ? Ok : (MistakeType.SubmittedIncomplete, "Some evidence is not packaged and sealed, or has not been found.");
+                    return AllComplete() ? Ok : (MistakeType.SubmittedIncomplete, "Some evidence has not been found, or is not packaged and sealed yet.");
             }
             return Ok;
         }
@@ -171,7 +232,12 @@ namespace Trace.Core
         static string WrongPackagingReason(EvidenceItem item) =>
             item.Type == EvidenceType.Biological
                 ? "Biological evidence must go in a paper bag, not plastic."
-                : $"This item should be packaged in a {item.CorrectPackaging}.";
+                : $"The {item.DisplayName} should be packaged in a {Pretty(item.CorrectPackaging)}.";
+
+        public static string Pretty(PackagingType p) =>
+            p == PackagingType.PaperBag ? "paper bag" :
+            p == PackagingType.PlasticBag ? "plastic bag" :
+            p == PackagingType.RigidBox ? "rigid box" : "container";
 
         void Apply(ProcedureAction action, EvidenceItem item, PackagingType packaging)
         {
@@ -180,8 +246,8 @@ namespace Trace.Core
                 case ProcedureAction.SignEntryLog: LogSigned = true; break;
                 case ProcedureAction.PutOnGloves:
                 case ProcedureAction.PutOnMask:
-                case ProcedureAction.PutOnOvershoes: m_PPE?.PutOn(action); break;
-                case ProcedureAction.ChangeGloves: m_PPE?.ChangeGloves(); break;
+                case ProcedureAction.PutOnOvershoes: if (m_PPE != null) m_PPE.PutOn(action); break;
+                case ProcedureAction.ChangeGloves: if (m_PPE != null) m_PPE.ChangeGloves(); break;
                 case ProcedureAction.DiscoverItem: item.Discovered = true; break;
                 case ProcedureAction.PlaceMarker: item.Marked = true; break;
                 case ProcedureAction.PhotographOverall: item.PhotoOverall = true; break;
@@ -192,11 +258,13 @@ namespace Trace.Core
                 case ProcedureAction.LiftPrint:
                 case ProcedureAction.CollectItem:
                     item.Collected = true;
-                    m_PPE?.MarkHandled(item);
+                    if (m_PPE != null) m_PPE.MarkHandled(item);
                     break;
                 case ProcedureAction.PackageItem: item.PackagedIn = packaging; break;
                 case ProcedureAction.SealPackage: item.Sealed = true; break;
                 case ProcedureAction.SubmitCase:
+                    Submitted = true;
+                    m_EndTime = Time.time;
                     EventLog.Save();
                     onCaseSubmitted.Invoke();
                     break;
@@ -218,20 +286,76 @@ namespace Trace.Core
             }
         }
 
-        /// <summary>Record a mistake that does not come from TryAction (e.g. grabbing, over-powdering).</summary>
-        public void Flag(MistakeType mistake, EvidenceItem item, string reason, ProcedureAction action = ProcedureAction.HandleItem)
-        {
-            EventLog.Record(action, item, mistake, reason);
-            onMistake.Invoke(mistake, reason);
-            ApplyMistakeConsequence(mistake, item);
-        }
-
-        bool AllFoundItemsSealed()
+        public bool AllComplete()
         {
             foreach (var e in m_Evidence)
-                if (e == null || !e.Sealed)
+                if (e == null || !e.Complete)
                     return false;
             return true;
+        }
+
+        // ----- Training hints -----
+
+        /// <summary>The next step the player should take, for the Training HUD.</summary>
+        public string GetHint()
+        {
+            if (!Started) return "Choose Training or Assessment mode on the panel.";
+            if (Submitted) return "Case submitted.";
+            if (!LogSigned) return "Sign the scene entry log on the table by the cordon.";
+            if (m_PPE != null && !m_PPE.FullyEquipped) return "Put on gloves, mask and overshoes at the PPE station.";
+
+            if (m_PPE != null && m_PPE.GlovesLastHandled != null && m_PPE.GlovesLastHandled.PackagedIn != PackagingType.None)
+            {
+                foreach (var e in m_Evidence)
+                    if (e != null && e.Discovered && !e.Complete && NeedsHandling(e))
+                        return "Change your gloves at the glove bin before handling the next item.";
+            }
+
+            foreach (var e in m_Evidence)
+                if (e != null && e.Discovered && !e.Complete)
+                    return NextStep(e);
+
+            foreach (var e in m_Evidence)
+                if (e != null && !e.Discovered)
+                    return "Search the apartment for evidence. Some traces only show under the ALS torch.";
+
+            return "All evidence is documented and sealed. Select the case tablet to submit.";
+        }
+
+        static bool NeedsHandling(EvidenceItem e) => !e.DocumentOnly && e.Documented && !e.Collected;
+
+        static string NextStep(EvidenceItem e)
+        {
+            string n = e.DisplayName;
+            if (!e.Marked) return $"Place a numbered marker next to the {n}.";
+            if (!e.PhotoOverall) return $"Photograph the {n}: overall view (more than 1.5 m away).";
+            if (!e.PhotoMidRange) return $"Photograph the {n}: mid-range view (0.6 to 1.5 m).";
+            if (!e.PhotoCloseUp) return $"Photograph the {n}: close-up (under 0.6 m) with the scale ruler beside it.";
+            if (e.DocumentOnly) return $"The {n} is fully documented.";
+
+            switch (e.Type)
+            {
+                case EvidenceType.LatentPrint:
+                    if (!e.PrintDeveloped) return $"Load the brush in the powder jar, then brush the {n} lightly.";
+                    if (!e.DevelopedPrintPhotographed) return $"Photograph the developed print close up with the scale ruler.";
+                    if (!e.Collected) return "Hold the lifting tape on the print and pull the trigger to lift it.";
+                    if (e.PackagedIn == PackagingType.None) return "Touch the tape to a backing card, then put the card in the correct evidence bag.";
+                    break;
+                case EvidenceType.Fibre:
+                    if (!e.Collected) return $"Pick up the {n} with the tweezers (pull the trigger at the fibre).";
+                    if (e.PackagedIn == PackagingType.None) return "Put the tweezers with the fibre into the correct evidence bag.";
+                    break;
+                case EvidenceType.Biological:
+                    if (!e.Collected) return $"Swab the {n} (hold the swab on it and pull the trigger).";
+                    if (e.PackagedIn == PackagingType.None) return "Put the swab in the correct evidence bag.";
+                    break;
+                default:
+                    if (!e.Collected) return $"Pick up the {n}.";
+                    if (e.PackagedIn == PackagingType.None) return $"Put the {n} in the correct evidence packaging.";
+                    break;
+            }
+            if (!e.Sealed) return $"Select the package for the {n} to seal and sign it.";
+            return $"The {n} is complete.";
         }
     }
 }

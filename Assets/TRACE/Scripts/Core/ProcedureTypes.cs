@@ -64,6 +64,7 @@ namespace Trace.Core
         CrossContamination,
         UnsealedPackage,
         StepOutOfOrder,
-        SubmittedIncomplete
+        SubmittedIncomplete,
+        NoScaleInPhoto
     }
 }
