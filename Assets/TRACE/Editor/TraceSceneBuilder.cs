@@ -59,6 +59,7 @@ namespace Trace.EditorTools
             zoneComp.returnPoint = spawn;
 
             BuildSystems();
+            BuildSafetyFloor(spawn);
             BuildRig(spawn, zone);
             BuildModePanel(spawn);
             BuildMaterials();
@@ -314,6 +315,21 @@ namespace Trace.EditorTools
             sys.AddComponent<FeedbackHUD>();
         }
 
+        // A flat, invisible box collider under the whole layout so the player can never fall through
+        // a thin or flipped floor mesh. Its top sits exactly at the spawn height (the floor surface).
+        static void BuildSafetyFloor(Transform spawn)
+        {
+            var b = TraceUtil.WorldBounds(s_Root);
+            float top = spawn.position.y;
+            var go = new GameObject("TRACE_SafetyFloor");
+            go.transform.SetParent(s_Root, true);
+            go.transform.position = new Vector3(b.center.x, top - 0.5f, b.center.z);
+            go.transform.rotation = Quaternion.identity;
+            var box = go.AddComponent<BoxCollider>();
+            box.size = new Vector3(b.size.x + 4f, 1f, b.size.z + 4f);
+            go.isStatic = true;
+        }
+
         static void BuildRig(Transform spawn, Transform zone)
         {
             Vector3 look = zone.position - spawn.position; look.y = 0f;
@@ -323,7 +339,9 @@ namespace Trace.EditorTools
             if (rigAsset != null)
             {
                 var rig = (GameObject)PrefabUtility.InstantiatePrefab(rigAsset);
-                rig.transform.SetPositionAndRotation(spawn.position, rot);
+                rig.transform.SetPositionAndRotation(spawn.position + Vector3.up * 0.02f, rot);
+                var guard = rig.AddComponent<FallGuard>();
+                guard.respawnPoint = spawn;
             }
             else Debug.LogError($"[TRACE] XR rig prefab not found at {RigPath}.");
 
