@@ -560,17 +560,17 @@ namespace Trace.EditorTools
         static void BuildLighting()
         {
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.10f, 0.11f, 0.15f);
-            RenderSettings.ambientEquatorColor = new Color(0.07f, 0.07f, 0.09f);
-            RenderSettings.ambientGroundColor = new Color(0.04f, 0.035f, 0.03f);
+            RenderSettings.ambientSkyColor = new Color(0.24f, 0.26f, 0.32f);
+            RenderSettings.ambientEquatorColor = new Color(0.17f, 0.17f, 0.2f);
+            RenderSettings.ambientGroundColor = new Color(0.09f, 0.08f, 0.07f);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
             RenderSettings.fogColor = new Color(0.05f, 0.06f, 0.09f);
-            RenderSettings.fogDensity = 0.035f;
+            RenderSettings.fogDensity = 0.018f;
 
             var sun = new GameObject("Night Sky Light").AddComponent<Light>();
             sun.type = LightType.Directional;
-            sun.intensity = 0.08f;
+            sun.intensity = 0.3f;
             sun.color = new Color(0.45f, 0.55f, 0.9f);
             sun.shadows = LightShadows.None;
             sun.transform.rotation = Quaternion.Euler(45f, -30f, 0f);
@@ -688,8 +688,8 @@ namespace Trace.EditorTools
             }
             var tone = Add<Tonemapping>(); tone.mode.Override(TonemappingMode.ACES);
             var bloom = Add<Bloom>(); bloom.threshold.Override(1.0f); bloom.intensity.Override(0.8f); bloom.scatter.Override(0.65f);
-            var vig = Add<Vignette>(); vig.intensity.Override(0.32f); vig.smoothness.Override(0.45f);
-            var col = Add<ColorAdjustments>(); col.postExposure.Override(0.35f); col.contrast.Override(18f); col.saturation.Override(-8f);
+            var vig = Add<Vignette>(); vig.intensity.Override(0.25f); vig.smoothness.Override(0.45f);
+            var col = Add<ColorAdjustments>(); col.postExposure.Override(0.6f); col.contrast.Override(18f); col.saturation.Override(-8f);
             col.colorFilter.Override(new Color(0.94f, 0.97f, 1f));
             var wb = Add<WhiteBalance>(); wb.temperature.Override(-8f);
             var grain = Add<FilmGrain>(); grain.intensity.Override(0.12f);
