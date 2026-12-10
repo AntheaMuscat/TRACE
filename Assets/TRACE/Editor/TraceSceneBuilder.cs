@@ -345,13 +345,9 @@ namespace Trace.EditorTools
             }
             else Debug.LogError($"[TRACE] XR rig prefab not found at {RigPath}.");
 
-            var sim = AssetDatabase.FindAssets("XR Interaction Simulator t:Prefab")
-                .Select(g => AssetDatabase.GUIDToAssetPath(g))
-                .FirstOrDefault(p => p.EndsWith("XR Interaction Simulator.prefab"));
-            if (sim != null)
-                PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(sim));
-            else
-                Debug.LogWarning("[TRACE] XR Interaction Simulator prefab not found. Import it from Package Manager > XR Interaction Toolkit > Samples > XR Device Simulator, or enable 'Use XR Interaction Simulator in scenes' in Project Settings > XR Plug-in Management > XR Interaction Toolkit.");
+            // The XR Interaction Simulator is not placed in the scene. It is spawned automatically in the
+            // Editor by Project Settings > XR Plug-in Management > XR Interaction Toolkit
+            // ("Use XR Interaction Simulator in scenes"), so it never ends up in a headset build.
         }
 
         static void BuildModePanel(Transform spawn)
