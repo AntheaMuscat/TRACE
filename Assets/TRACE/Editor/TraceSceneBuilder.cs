@@ -401,7 +401,7 @@ namespace Trace.EditorTools
             Button("TRAINING", "guided, hints on", SessionMode.Training, -0.3f, new Color(0.08f, 0.38f, 0.24f));
             Button("ASSESSMENT", "no hints, graded", SessionMode.Assessment, 0.3f, new Color(0.5f, 0.14f, 0.1f));
 
-            Label(panel, "Point a controller at a button and press the trigger", new Vector3(0f, -0.34f, 0f),
+            Label(panel, "Point a controller at a button and press Select (grip)", new Vector3(0f, -0.34f, 0f),
                   0.25f, 1.2f, 0.05f, new Color(0.6f, 0.65f, 0.75f));
         }
 
