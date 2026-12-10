@@ -12,7 +12,7 @@ namespace Trace.UI
     public class FeedbackHUD : MonoBehaviour
     {
         public float distance = 0.9f;
-        public float drop = 0.28f;
+        public float drop = 0.12f;
         public float followSpeed = 4f;
         public float messageSeconds = 5f;
 

@@ -356,41 +356,60 @@ namespace Trace.EditorTools
 
         static void BuildModePanel(Transform spawn)
         {
+            // Keep the panel in the direction of the Blender anchor, but at a comfortable reading
+            // distance and eye height so the whole board fits in view (on a headset and on a monitor).
             var anchor = Find("ANCHOR_ModePanel");
+            Vector3 dir = anchor.position - spawn.position; dir.y = 0f;
+            if (dir.sqrMagnitude < 0.01f) dir = spawn.forward;
+            dir.Normalize();
+
             var panel = new GameObject("ModePanel").transform;
-            panel.position = anchor.position;
-            Vector3 face = anchor.position - spawn.position; face.y = 0f;
-            panel.rotation = Quaternion.LookRotation(face.normalized);
+            panel.position = spawn.position + dir * 1.8f + Vector3.up * 1.45f;
+            panel.rotation = Quaternion.LookRotation(dir);
 
             var board = GameObject.CreatePrimitive(PrimitiveType.Cube);
             board.name = "Board";
             Object.DestroyImmediate(board.GetComponent<Collider>());
             board.transform.SetParent(panel, false);
             board.transform.localPosition = new Vector3(0f, 0f, 0.02f);
-            board.transform.localScale = new Vector3(0.9f, 0.55f, 0.01f);
-            board.GetComponent<Renderer>().sharedMaterial = MakeMat("TRACE_PanelDark", new Color(0.05f, 0.06f, 0.09f));
+            board.transform.localScale = new Vector3(1.3f, 0.8f, 0.01f);
+            board.GetComponent<Renderer>().sharedMaterial = MakeUnlit("TRACE_PanelBoard", new Color(0.04f, 0.05f, 0.08f));
 
-            Label(panel, "TRACE\n<size=60%>Every Contact Leaves a Trace\nCase #001 - The Midnight Heist</size>", new Vector3(0f, 0.15f, 0f), 1.1f, 0.85f);
+            var trim = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            trim.name = "Trim";
+            Object.DestroyImmediate(trim.GetComponent<Collider>());
+            trim.transform.SetParent(panel, false);
+            trim.transform.localPosition = new Vector3(0f, 0.04f, 0.01f);
+            trim.transform.localScale = new Vector3(1.1f, 0.004f, 0.005f);
+            trim.GetComponent<Renderer>().sharedMaterial = MakeUnlit("TRACE_PanelTrim", new Color(1f, 0.8f, 0.2f));
 
-            void Button(string text, SessionMode mode, float x, Color color)
+            Label(panel, "TRACE", new Vector3(0f, 0.28f, 0f), 1.2f, 1.2f, 0.18f, new Color(1f, 0.85f, 0.3f));
+            Label(panel, "Every Contact Leaves a Trace\n<size=80%>Case #001 \u2013 The Midnight Heist</size>",
+                  new Vector3(0f, 0.13f, 0f), 0.45f, 1.2f, 0.14f, Color.white);
+
+            void Button(string title, string sub, SessionMode mode, float x, Color color)
             {
                 var b = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 b.name = $"{mode} Button";
                 b.transform.SetParent(panel, false);
-                b.transform.localPosition = new Vector3(x, -0.12f, 0f);
-                b.transform.localScale = new Vector3(0.36f, 0.12f, 0.03f);
-                b.GetComponent<Renderer>().sharedMaterial = MakeMat($"TRACE_{mode}Button", color);
+                b.transform.localPosition = new Vector3(x, -0.17f, 0f);
+                b.transform.localScale = new Vector3(0.52f, 0.22f, 0.03f);
+                b.GetComponent<Renderer>().sharedMaterial = MakeUnlit($"TRACE_{mode}ButtonFace", color);
                 b.AddComponent<XRSimpleInteractable>();
                 var mb = b.AddComponent<ModeButton>();
                 mb.mode = mode;
                 mb.panel = panel.gameObject;
-                Label(panel, text, new Vector3(x, -0.12f, -0.02f), 0.55f, 0.34f);
+                Label(panel, title, new Vector3(x, -0.135f, -0.02f), 0.5f, 0.48f, 0.08f, Color.white);
+                Label(panel, sub, new Vector3(x, -0.215f, -0.02f), 0.3f, 0.48f, 0.06f, new Color(0.85f, 0.9f, 0.95f));
             }
-            Button("TRAINING\n<size=60%>guided, hints on</size>", SessionMode.Training, -0.21f, new Color(0.1f, 0.4f, 0.25f));
-            Button("ASSESSMENT\n<size=60%>no hints, graded</size>", SessionMode.Assessment, 0.21f, new Color(0.45f, 0.15f, 0.12f));
+            Button("TRAINING", "guided, hints on", SessionMode.Training, -0.3f, new Color(0.08f, 0.38f, 0.24f));
+            Button("ASSESSMENT", "no hints, graded", SessionMode.Assessment, 0.3f, new Color(0.5f, 0.14f, 0.1f));
+
+            Label(panel, "Point a controller at a button and press the trigger", new Vector3(0f, -0.34f, 0f),
+                  0.25f, 1.2f, 0.05f, new Color(0.6f, 0.65f, 0.75f));
         }
 
-        static void Label(Transform parent, string text, Vector3 localPos, float size, float width)
+        static void Label(Transform parent, string text, Vector3 localPos, float size, float width, float height, Color color)
         {
             var go = new GameObject("Label");
             go.transform.SetParent(parent, false);
@@ -400,8 +419,12 @@ namespace Trace.EditorTools
             tmp.text = text;
             tmp.fontSize = size;
             tmp.alignment = TextAlignmentOptions.Center;
-            tmp.color = Color.white;
-            tmp.rectTransform.sizeDelta = new Vector2(width, 0.3f);
+            tmp.color = color;
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            tmp.enableAutoSizing = true;
+            tmp.fontSizeMax = size;
+            tmp.fontSizeMin = size * 0.3f;
+            tmp.rectTransform.sizeDelta = new Vector2(width, height);
         }
 
         static void AddLabel(Transform target, string text, float height, float width)
@@ -420,6 +443,21 @@ namespace Trace.EditorTools
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.color = new Color(1f, 0.9f, 0.4f);
             tmp.rectTransform.sizeDelta = new Vector2(width, 0.15f);
+        }
+
+        // Unlit, so panel colours stay readable in the dark crime-scene lighting.
+        static Material MakeUnlit(string name, Color color)
+        {
+            string path = $"Assets/TRACE/Materials/{name}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null)
+            {
+                m = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+                AssetDatabase.CreateAsset(m, path);
+            }
+            m.SetColor("_BaseColor", color);
+            EditorUtility.SetDirty(m);
+            return m;
         }
 
         static Material MakeMat(string name, Color color)
