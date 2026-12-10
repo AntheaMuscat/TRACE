@@ -47,6 +47,17 @@ namespace Trace.EditorTools
             layout.name = "CrimeScene";
             s_Root = layout.transform;
 
+            // Stop early, with a clear message, if the Blender export is missing a marker the build needs.
+            var missing = new[] { "SPAWN_Player", "ZONE_SceneEntry", "ANCHOR_ModePanel", "Apartment_Floor" }
+                .Where(n => TraceUtil.FindChild(s_Root, n) == null).ToList();
+            if (missing.Count > 0)
+            {
+                EditorUtility.DisplayDialog("TRACE",
+                    "The layout FBX is missing: " + string.Join(", ", missing) +
+                    ".\n\nRe-export CrimeScene_Layout.fbx from Blender (hidden objects must be unhidden first).", "OK");
+                return;
+            }
+
             BuildStatic();
             BuildTools();
             BuildPPEAndStations();
