@@ -9,6 +9,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
@@ -60,7 +61,10 @@ namespace Trace.EditorTools
             BuildSystems();
             BuildRig(spawn, zone);
             BuildModePanel(spawn);
+            BuildMaterials();
             BuildLighting();
+            BuildReflectionProbes();
+            BuildPostProcessing();
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -158,6 +162,8 @@ namespace Trace.EditorTools
                                "PPEStation", "LogTable", "ToolTable", "PackTable", "WallSafe", "Window_Frame", "GloveBin",
                                "PowderJar", "LiftingTape_Roll", "PaperBag", "PlasticBag", "EvidenceBox" };
             foreach (var r in roots) StaticColliders(Find(r));
+            foreach (Transform child in s_Root)
+                if (child.name.StartsWith("Decor_")) StaticColliders(child);
 
             // The wine glass stays where it is (it is the surface the print is on), but gets a collider.
             var glass = Find("WineGlass");
@@ -409,34 +415,247 @@ namespace Trace.EditorTools
             return m;
         }
 
+        // ---------- look: materials, lights, reflections, post-processing ----------
+
+        /// <summary>Glowing lamp shades and proper see-through glass/plastic in URP.</summary>
+        static void BuildMaterials()
+        {
+            var emissive = new Dictionary<string, (Color col, float hdr)>
+            {
+                { "TRACE_EmissiveWarm", (new Color(1f, 0.78f, 0.5f), 3f) },
+                { "TRACE_EmissiveCool", (new Color(0.85f, 0.92f, 1f), 2.5f) },
+                { "TRACE_EmissiveShade", (new Color(1f, 0.85f, 0.65f), 1.2f) },
+                { "TRACE_EmissiveRed", (new Color(1f, 0.1f, 0.08f), 4f) },
+                { "TRACE_EmissiveBlue", (new Color(0.15f, 0.3f, 1f), 4f) },
+                { "TRACE_TabletScreen", (new Color(0.2f, 0.5f, 0.9f), 1.5f) },
+                { "TRACE_ALSLens", (new Color(0.3f, 0.45f, 1f), 1.5f) },
+            };
+            var transparent = new Dictionary<string, Color>
+            {
+                { "TRACE_Glass", new Color(0.85f, 0.92f, 1f, 0.18f) },
+                { "TRACE_DisplayGlass", new Color(0.85f, 0.92f, 1f, 0.12f) },
+                { "TRACE_PlasticBag", new Color(0.9f, 0.92f, 0.95f, 0.35f) },
+                { "TRACE_LiftTape", new Color(0.9f, 0.95f, 1f, 0.45f) },
+                { "TRACE_TubeClear", new Color(0.9f, 0.95f, 1f, 0.35f) },
+            };
+
+            var cache = new Dictionary<string, Material>();
+            foreach (var r in s_Root.GetComponentsInChildren<Renderer>(true))
+            {
+                var mats = r.sharedMaterials;
+                bool changed = false;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    if (mats[i] == null) continue;
+                    string n = mats[i].name.Replace(" (Instance)", "");
+                    if (!cache.TryGetValue(n, out var replacement))
+                    {
+                        replacement = null;
+                        if (emissive.TryGetValue(n, out var e)) replacement = EmissiveMat(n, e.col, e.hdr, mats[i]);
+                        else if (transparent.TryGetValue(n, out var c)) replacement = TransparentMat(n, c);
+                        cache[n] = replacement;
+                    }
+                    if (replacement != null) { mats[i] = replacement; changed = true; }
+                }
+                if (changed) r.sharedMaterials = mats;
+            }
+        }
+
+        static Material EmissiveMat(string name, Color color, float hdr, Material source)
+        {
+            string path = $"Assets/TRACE/Materials/{name}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null)
+            {
+                m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                AssetDatabase.CreateAsset(m, path);
+            }
+            m.SetColor("_BaseColor", color);
+            m.EnableKeyword("_EMISSION");
+            m.SetColor("_EmissionColor", color * hdr);
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        static Material TransparentMat(string name, Color color)
+        {
+            string path = $"Assets/TRACE/Materials/{name}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null)
+            {
+                m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                AssetDatabase.CreateAsset(m, path);
+            }
+            m.SetFloat("_Surface", 1f);
+            m.SetFloat("_Blend", 0f);
+            m.SetFloat("_Smoothness", 0.95f);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
+            m.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
+            m.SetInt("_ZWrite", 0);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = (int)RenderQueue.Transparent;
+            m.SetColor("_BaseColor", color);
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        /// <summary>
+        /// Lights come from LIGHT_* markers placed in Blender, e.g. LIGHT_Point_Warm_Living,
+        /// LIGHT_Spot_Moon (aimed at LIGHTTARGET_Moon), LIGHT_Police_Red.
+        /// </summary>
         static void BuildLighting()
         {
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.22f, 0.22f, 0.27f);
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.10f, 0.11f, 0.15f);
+            RenderSettings.ambientEquatorColor = new Color(0.07f, 0.07f, 0.09f);
+            RenderSettings.ambientGroundColor = new Color(0.04f, 0.035f, 0.03f);
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.ExponentialSquared;
+            RenderSettings.fogColor = new Color(0.05f, 0.06f, 0.09f);
+            RenderSettings.fogDensity = 0.035f;
 
-            var sun = new GameObject("Moonlight").AddComponent<Light>();
+            var sun = new GameObject("Night Sky Light").AddComponent<Light>();
             sun.type = LightType.Directional;
-            sun.intensity = 0.25f;
-            sun.color = new Color(0.6f, 0.7f, 1f);
-            sun.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            sun.intensity = 0.08f;
+            sun.color = new Color(0.45f, 0.55f, 0.9f);
+            sun.shadows = LightShadows.None;
+            sun.transform.rotation = Quaternion.Euler(45f, -30f, 0f);
 
+            var markers = s_Root.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("LIGHT_")).ToList();
+            if (markers.Count == 0)
+            {
+                Debug.LogWarning("[TRACE] No LIGHT_ markers in the layout; using fallback lamps.");
+                FallbackLamps();
+                return;
+            }
+
+            var parent = new GameObject("Lights").transform;
+            Light red = null, blue = null;
+            foreach (var m in markers)
+            {
+                var parts = m.name.Split('_');            // LIGHT, Type, Preset, [id]
+                string type = parts.Length > 1 ? parts[1] : "Point";
+                string preset = parts.Length > 2 ? parts[2] : "Warm";
+                var l = new GameObject(m.name.Replace("LIGHT_", "Light ")).AddComponent<Light>();
+                l.transform.SetParent(parent, true);
+                l.transform.position = m.position;
+                l.shadows = LightShadows.None;
+
+                switch (preset)
+                {
+                    case "Warm": Set(l, LightType.Point, new Color(1f, 0.76f, 0.52f), 2.6f, 5.5f); l.shadows = LightShadows.Soft; break;
+                    case "Lamp": Set(l, LightType.Point, new Color(1f, 0.68f, 0.4f), 1.4f, 3.2f); break;
+                    case "Cool": Set(l, LightType.Point, new Color(0.82f, 0.9f, 1f), 1.6f, 4.5f); break;
+                    case "Moon": Set(l, LightType.Spot, new Color(0.45f, 0.58f, 1f), 7f, 9f, 55f); l.shadows = LightShadows.Soft; break;
+                    case "Display": Set(l, LightType.Spot, new Color(1f, 0.96f, 0.88f), 9f, 4f, 28f); l.shadows = LightShadows.Soft; break;
+                    case "Desk": Set(l, LightType.Spot, new Color(1f, 0.78f, 0.48f), 3f, 2.5f, 75f); break;
+                    case "Picture": Set(l, LightType.Spot, new Color(1f, 0.85f, 0.65f), 2.5f, 2f, 60f); break;
+                    case "Red": Set(l, LightType.Point, new Color(1f, 0.08f, 0.06f), 3f, 6f); red = l; break;
+                    case "Blue": Set(l, LightType.Point, new Color(0.12f, 0.3f, 1f), 3f, 6f); blue = l; break;
+                    default: Set(l, LightType.Point, Color.white, 1.5f, 4f); break;
+                }
+                if (type == "Spot")
+                {
+                    string key = string.Join("_", parts.Skip(2));
+                    var target = TraceUtil.FindChild(s_Root, "LIGHTTARGET_" + key);
+                    l.transform.rotation = target != null
+                        ? Quaternion.LookRotation(target.position - m.position)
+                        : Quaternion.LookRotation(Vector3.down);
+                }
+            }
+            if (red != null || blue != null)
+            {
+                var f = parent.gameObject.AddComponent<PoliceLightFlasher>();
+                f.red = red; f.blue = blue;
+            }
+        }
+
+        static void Set(Light l, LightType type, Color color, float intensity, float range, float spot = 60f)
+        {
+            l.type = type;
+            l.color = color;
+            l.intensity = intensity;
+            l.range = range;
+            if (type == LightType.Spot) { l.spotAngle = spot; l.innerSpotAngle = spot * 0.6f; }
+        }
+
+        static void FallbackLamps()
+        {
             void Lamp(string near, Color color, float intensity)
             {
                 var t = Find(near);
                 if (t == null) return;
                 var b = TraceUtil.WorldBounds(t);
                 var l = new GameObject($"Lamp ({near})").AddComponent<Light>();
-                l.type = LightType.Point;
-                l.color = color;
-                l.intensity = intensity;
-                l.range = 6f;
-                l.shadows = LightShadows.Soft;
+                Set(l, LightType.Point, color, intensity, 6f);
                 l.transform.position = new Vector3(b.center.x, 2.35f, b.center.z);
             }
             Lamp("CoffeeTable", new Color(1f, 0.82f, 0.62f), 2.2f);
             Lamp("Desk", new Color(1f, 0.86f, 0.7f), 1.8f);
             Lamp("PPEStation", new Color(0.9f, 0.95f, 1f), 2.0f);
-            Lamp("ToolTable", new Color(0.9f, 0.95f, 1f), 1.6f);
+        }
+
+        /// <summary>One reflection probe per room so marble, glass and metal pick up their surroundings.</summary>
+        static void BuildReflectionProbes()
+        {
+            void Probe(string near, Vector3 size)
+            {
+                var t = Find(near);
+                if (t == null) return;
+                var b = TraceUtil.WorldBounds(t);
+                var p = new GameObject($"Reflection Probe ({near})").AddComponent<ReflectionProbe>();
+                p.transform.position = new Vector3(b.center.x, 1.4f, b.center.z);
+                p.mode = ReflectionProbeMode.Realtime;
+                p.refreshMode = ReflectionProbeRefreshMode.OnAwake;
+                p.timeSlicingMode = ReflectionProbeTimeSlicingMode.AllFacesAtOnce;
+                p.size = size;
+                p.boxProjection = true;
+                p.resolution = 128;
+            }
+            Probe("CoffeeTable", new Vector3(6f, 3f, 6f));
+            Probe("Desk", new Vector3(4f, 3f, 6f));
+            Probe("PPEStation", new Vector3(4f, 3f, 5f));
+        }
+
+        /// <summary>Global volume: filmic tonemapping, bloom on lamps, vignette and a cool night grade.</summary>
+        static void BuildPostProcessing()
+        {
+            const string path = "Assets/TRACE/Materials/TRACE_PostFX.asset";
+            AssetDatabase.DeleteAsset(path);
+            var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(profile, path);
+
+            T Add<T>() where T : VolumeComponent
+            {
+                var c = profile.Add<T>(true);
+                c.name = typeof(T).Name;
+                AssetDatabase.AddObjectToAsset(c, profile);
+                return c;
+            }
+            var tone = Add<Tonemapping>(); tone.mode.Override(TonemappingMode.ACES);
+            var bloom = Add<Bloom>(); bloom.threshold.Override(1.0f); bloom.intensity.Override(0.8f); bloom.scatter.Override(0.65f);
+            var vig = Add<Vignette>(); vig.intensity.Override(0.32f); vig.smoothness.Override(0.45f);
+            var col = Add<ColorAdjustments>(); col.postExposure.Override(0.35f); col.contrast.Override(18f); col.saturation.Override(-8f);
+            col.colorFilter.Override(new Color(0.94f, 0.97f, 1f));
+            var wb = Add<WhiteBalance>(); wb.temperature.Override(-8f);
+            var grain = Add<FilmGrain>(); grain.intensity.Override(0.12f);
+            EditorUtility.SetDirty(profile);
+            AssetDatabase.SaveAssets();
+
+            var go = new GameObject("Global Post Processing");
+            var vol = go.AddComponent<Volume>();
+            vol.isGlobal = true;
+            vol.sharedProfile = profile;
+
+            foreach (var cam in Object.FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                var data = cam.GetUniversalAdditionalCameraData();
+                data.renderPostProcessing = true;
+                data.antialiasing = UnityEngine.Rendering.Universal.AntialiasingMode.FastApproximateAntialiasing;
+                cam.allowHDR = true;
+            }
         }
 
         static void AddToBuildSettings(string path)
