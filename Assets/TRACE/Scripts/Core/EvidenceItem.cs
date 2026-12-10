@@ -100,7 +100,7 @@ namespace Trace.Core
             if (!m_CollectOnGrab || m_Interactable == null || ProcedureManager.Instance == null)
                 return;
             var pm = ProcedureManager.Instance;
-            bool allow = pm.Mode != SimulationMode.Training || Documented || Collected;
+            bool allow = pm.Mode != SessionMode.Training || Documented || Collected;
             if (m_Interactable.enabled != allow)
                 m_Interactable.enabled = allow;
         }

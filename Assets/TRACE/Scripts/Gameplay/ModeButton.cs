@@ -9,7 +9,7 @@ namespace Trace.Gameplay
     [RequireComponent(typeof(XRSimpleInteractable))]
     public class ModeButton : MonoBehaviour
     {
-        public SimulationMode mode = SimulationMode.Training;
+        public SessionMode mode = SessionMode.Training;
         [Tooltip("Hidden once a mode has been chosen.")]
         public GameObject panel;
 

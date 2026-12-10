@@ -43,7 +43,7 @@ namespace Trace.Gameplay
                 return;
             }
 
-            if (pm.Mode == SimulationMode.Training)
+            if (pm.Mode == SessionMode.Training)
             {
                 pm.Flag(MistakeType.EnteredWithoutSigningLog, null,
                     "You must sign the entry log and put on gloves, mask and overshoes before entering the scene.",

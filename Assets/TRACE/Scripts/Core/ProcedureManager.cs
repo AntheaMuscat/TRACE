@@ -16,7 +16,7 @@ namespace Trace.Core
     {
         public static ProcedureManager Instance { get; private set; }
 
-        [SerializeField] SimulationMode m_Mode = SimulationMode.Training;
+        [SerializeField] SessionMode m_Mode = SessionMode.Training;
         [SerializeField] PlayerPPE m_PPE;
         [SerializeField] List<EvidenceItem> m_Evidence = new List<EvidenceItem>();
 
@@ -32,7 +32,7 @@ namespace Trace.Core
         public InfoEvent onInfo = new InfoEvent();
         public UnityEvent onCaseSubmitted = new UnityEvent();
 
-        public SimulationMode Mode => m_Mode;
+        public SessionMode Mode => m_Mode;
         public bool Started { get; private set; }
         public bool Submitted { get; private set; }
         public bool LogSigned { get; private set; }
@@ -71,7 +71,7 @@ namespace Trace.Core
         }
 
         /// <summary>Start a session in the chosen mode (called by the mode panel).</summary>
-        public void BeginSession(SimulationMode mode)
+        public void BeginSession(SessionMode mode)
         {
             if (Started)
                 return;
@@ -79,7 +79,7 @@ namespace Trace.Core
             Started = true;
             m_StartTime = Time.time;
             EventLog.BeginSession(mode);
-            Info(mode == SimulationMode.Training
+            Info(mode == SessionMode.Training
                 ? "Training mode: follow the hints. Wrong actions are blocked and explained."
                 : "Assessment mode: no hints. Mistakes are recorded for your report.");
         }
@@ -109,7 +109,7 @@ namespace Trace.Core
             {
                 EventLog.Record(action, item, mistake, reason);
                 onMistake.Invoke(mistake, reason);
-                if (m_Mode == SimulationMode.Training)
+                if (m_Mode == SessionMode.Training)
                     return false;
                 ApplyMistakeConsequence(mistake, item);
             }

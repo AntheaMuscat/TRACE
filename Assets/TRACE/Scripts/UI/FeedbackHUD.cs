@@ -103,7 +103,7 @@ namespace Trace.UI
             m_Root.rotation = Quaternion.LookRotation(m_Root.position - cam.transform.position);
 
             if (m_PM == null) return;
-            bool showHint = !m_PM.Started || m_PM.Mode == SimulationMode.Training;
+            bool showHint = !m_PM.Started || m_PM.Mode == SessionMode.Training;
             m_Hint.text = showHint ? m_PM.GetHint() : "";
 
             string gloves = m_PM.PPE == null ? "" :
@@ -131,14 +131,14 @@ namespace Trace.UI
         void OnCorrect(ProcedureAction action, EvidenceItem item)
         {
             // In Assessment mode stay quiet about correctness, except for neutral confirmations.
-            bool assess = m_PM.Mode == SimulationMode.Assessment;
+            bool assess = m_PM.Mode == SessionMode.Assessment;
             string text = Describe(action, item);
             Show(text, assess ? Color.white : new Color(0.45f, 1f, 0.5f), assess ? m_Info : m_Ok);
         }
 
         void OnMistake(MistakeType mistake, string reason)
         {
-            if (m_PM.Mode == SimulationMode.Assessment)
+            if (m_PM.Mode == SessionMode.Assessment)
                 return; // recorded silently; consequences appear in the report
             Show(reason, new Color(1f, 0.4f, 0.35f), m_Bad);
         }

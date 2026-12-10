@@ -37,7 +37,7 @@ namespace Trace.Core
 
         public IReadOnlyList<ProcedureEventRecord> Events => m_Session?.events;
 
-        public void BeginSession(SimulationMode mode)
+        public void BeginSession(SessionMode mode)
         {
             m_StartTime = Time.time;
             m_Session = new ProcedureSession

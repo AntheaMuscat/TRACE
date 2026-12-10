@@ -1,7 +1,7 @@
 namespace Trace.Core
 {
     /// <summary>How strictly the procedure is enforced.</summary>
-    public enum SimulationMode
+    public enum SessionMode
     {
         /// <summary>Guided: wrong actions are blocked and explained.</summary>
         Training,

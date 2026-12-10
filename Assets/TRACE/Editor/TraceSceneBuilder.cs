@@ -354,7 +354,7 @@ namespace Trace.EditorTools
 
             Label(panel, "TRACE\n<size=60%>Every Contact Leaves a Trace\nCase #001 - The Midnight Heist</size>", new Vector3(0f, 0.15f, 0f), 1.1f, 0.85f);
 
-            void Button(string text, SimulationMode mode, float x, Color color)
+            void Button(string text, SessionMode mode, float x, Color color)
             {
                 var b = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 b.name = $"{mode} Button";
@@ -368,8 +368,8 @@ namespace Trace.EditorTools
                 mb.panel = panel.gameObject;
                 Label(panel, text, new Vector3(x, -0.12f, -0.02f), 0.55f, 0.34f);
             }
-            Button("TRAINING\n<size=60%>guided, hints on</size>", SimulationMode.Training, -0.21f, new Color(0.1f, 0.4f, 0.25f));
-            Button("ASSESSMENT\n<size=60%>no hints, graded</size>", SimulationMode.Assessment, 0.21f, new Color(0.45f, 0.15f, 0.12f));
+            Button("TRAINING\n<size=60%>guided, hints on</size>", SessionMode.Training, -0.21f, new Color(0.1f, 0.4f, 0.25f));
+            Button("ASSESSMENT\n<size=60%>no hints, graded</size>", SessionMode.Assessment, 0.21f, new Color(0.45f, 0.15f, 0.12f));
         }
 
         static void Label(Transform parent, string text, Vector3 localPos, float size, float width)
