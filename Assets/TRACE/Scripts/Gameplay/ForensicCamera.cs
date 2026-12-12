@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using Trace.Core;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -10,6 +11,8 @@ namespace Trace.Gameplay
     /// Handheld evidence camera. The back screen shows a live view; pulling the trigger
     /// photographs the evidence item in frame. Distance decides the photo type:
     /// over 1.5 m overall, 0.6-1.5 m mid-range, under 0.6 m close-up (needs the scale ruler).
+    /// While held, a readout above the camera shows the distance to the item in frame and
+    /// which photo the shutter would take.
     /// </summary>
     [RequireComponent(typeof(XRGrabInteractable))]
     public class ForensicCamera : MonoBehaviour
@@ -25,6 +28,7 @@ namespace Trace.Gameplay
         RenderTexture m_Texture;
         Light m_Flash;
         AudioSource m_Audio;
+        TextMeshPro m_Readout;
 
         public int PhotosTaken { get; private set; }
 
@@ -68,12 +72,73 @@ namespace Trace.Gameplay
             m_Audio = gameObject.AddComponent<AudioSource>();
             m_Audio.spatialBlend = 1f;
             m_Audio.clip = TraceUtil.Tone("Shutter", 1800f, 0.06f);
+
+            // Range readout above the body, facing the player (who looks along the lens direction).
+            var rgo = new GameObject("Range Readout");
+            rgo.transform.SetParent(transform, false);
+            float top = body != null ? body.bounds.max.y : transform.position.y;
+            Vector3 c = body != null ? body.bounds.center : transform.position;
+            rgo.transform.position = new Vector3(c.x, top + 0.045f, c.z);
+            rgo.transform.rotation = Quaternion.LookRotation(dir, up);
+            m_Readout = rgo.AddComponent<TextMeshPro>();
+            m_Readout.fontSize = 0.28f;
+            m_Readout.alignment = TextAlignmentOptions.Center;
+            m_Readout.textWrappingMode = TextWrappingModes.NoWrap;
+            m_Readout.rectTransform.sizeDelta = new Vector2(0.3f, 0.08f);
+            m_Readout.text = "";
+            rgo.SetActive(false);
         }
 
         void OnEnable() { m_Grab.activated.AddListener(OnActivated); }
         void OnDisable() { m_Grab.activated.RemoveListener(OnActivated); }
 
         void OnActivated(ActivateEventArgs args) { TakePhoto(); }
+
+        void Update()
+        {
+            if (m_Readout == null) return;
+            bool held = m_Grab != null && m_Grab.isSelected;
+            if (m_Readout.gameObject.activeSelf != held) m_Readout.gameObject.SetActive(held);
+            if (!held) return;
+
+            var target = FindTarget(out float dist);
+            if (target == null)
+            {
+                m_Readout.text = "<color=#9AA3AD>No evidence in frame</color>";
+                return;
+            }
+
+            string kind, colour;
+            if (dist > overallDistance) { kind = "OVERALL"; colour = "#6FB7FF"; }
+            else if (dist > closeUpDistance) { kind = "MID-RANGE"; colour = "#FFD34D"; }
+            else
+            {
+                kind = ScaleRuler.IsNear(target.Center, 0.3f) ? "CLOSE-UP" : "CLOSE-UP – add ruler";
+                colour = "#FF8A3D";
+            }
+            m_Readout.text = $"<color={colour}>{dist:0.0} m  {kind}</color>";
+        }
+
+        /// <summary>The found evidence item nearest the centre of the lens view, within range.</summary>
+        EvidenceItem FindTarget(out float distance)
+        {
+            distance = 0f;
+            var pm = ProcedureManager.Instance;
+            if (pm == null || !pm.Started) return null;
+            EvidenceItem best = null;
+            float bestAngle = aimAngle;
+            foreach (var e in pm.Evidence)
+            {
+                if (e == null || !e.Discovered || !e.gameObject.activeInHierarchy) continue;
+                Vector3 v = e.Center - m_Lens.position;
+                float a = Vector3.Angle(m_Lens.forward, v);
+                if (a < bestAngle && v.magnitude <= maxRange)
+                {
+                    best = e; bestAngle = a; distance = v.magnitude;
+                }
+            }
+            return best;
+        }
 
         public void TakePhoto()
         {
@@ -84,18 +149,7 @@ namespace Trace.Gameplay
             var pm = ProcedureManager.Instance;
             if (pm == null || !pm.Started) return;
 
-            EvidenceItem best = null;
-            float bestAngle = aimAngle, bestDist = 0f;
-            foreach (var e in pm.Evidence)
-            {
-                if (e == null || !e.Discovered || !e.gameObject.activeInHierarchy) continue;
-                Vector3 v = e.Center - m_Lens.position;
-                float a = Vector3.Angle(m_Lens.forward, v);
-                if (a < bestAngle && v.magnitude <= maxRange)
-                {
-                    best = e; bestAngle = a; bestDist = v.magnitude;
-                }
-            }
+            var best = FindTarget(out float bestDist);
 
             if (best == null)
             {
