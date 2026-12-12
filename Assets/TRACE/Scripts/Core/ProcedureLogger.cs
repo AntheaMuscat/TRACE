@@ -38,6 +38,8 @@ namespace Trace.Core
         public int version = 2;
         public string sessionId;
         public string player;
+        /// <summary>True for sessions played by the persona simulation rather than a person.</summary>
+        public bool simulated;
         public string mode;
         public string startedAt;
         public string endedAt;
@@ -66,6 +68,12 @@ namespace Trace.Core
         /// <summary>Clock used for timestamps. Persona simulations replace it with simulated time.</summary>
         public static Func<float> Clock = () => Time.time;
 
+        /// <summary>Set by the persona simulation so its sessions are marked as simulated in the analytics.</summary>
+        public static bool Simulated;
+
+        /// <summary>Optional start time for the next session (used by the persona simulation).</summary>
+        public static DateTime? StartTimeOverride;
+
         ProcedureSession m_Session;
         float m_StartTime;
         bool m_Saved;
@@ -83,7 +91,8 @@ namespace Trace.Core
                 sessionId = Guid.NewGuid().ToString("N").Substring(0, 8),
                 player = string.IsNullOrEmpty(PlayerLabel) ? "Player" : PlayerLabel,
                 mode = mode.ToString(),
-                startedAt = DateTime.Now.ToString("s")
+                simulated = Simulated,
+                startedAt = (StartTimeOverride ?? DateTime.Now).ToString("s")
             };
         }
 
@@ -112,7 +121,7 @@ namespace Trace.Core
 
             var s = m_Session;
             s.submitted = submitted;
-            s.endedAt = DateTime.Now.ToString("s");
+            s.endedAt = (StartTimeOverride.HasValue ? StartTimeOverride.Value.AddSeconds(Clock() - m_StartTime) : DateTime.Now).ToString("s");
             s.durationSeconds = Clock() - m_StartTime;
             s.correctActions = 0;
             s.mistakes = 0;

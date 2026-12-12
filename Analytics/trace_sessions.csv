@@ -1,21 +1,7 @@
-sessionId,player,mode,startedAt,submitted,durationSeconds,correctActions,mistakes,accuracy,evidenceRecovered,score,grade
-09e5a5e2,,Training,2026-12-12T11:17:42,0,0,0,0,0,0,0,
-0a980491,Automated test,Assessment,2026-12-12T13:25:30,1,0,9,3,0.75,0,0.45,F
-15a74405,,Training,2026-12-12T11:25:15,0,0,0,0,0,0,0,
-16e635e8,,Training,2026-12-12T12:52:02,0,0,0,0,0,0,0,
-1c9eb708,,Training,2026-12-12T12:49:17,0,0,0,0,0,0,0,
-335e2e08,,Training,2026-12-12T12:51:38,0,0,0,0,0,0,0,
-3ef925df,,Training,2026-12-12T11:30:55,0,0,0,0,0,0,0,
-44494920,,Training,2026-12-10T15:59:01,0,0,0,0,0,0,0,
-5cd9ca74,Automated test,Training,2026-12-12T13:25:49,0,0.021,0,0,0,0,0,F
-5e886301,Automated test,Training,2026-12-12T13:25:25,1,0,60,0,1,1,1,A
-68c2715a,,Training,2026-12-12T12:09:04,0,0,0,0,0,0,0,
-80f88f01,,Assessment,2026-12-12T12:51:42,0,0,0,0,0,0,0,
-a4cbd70a,,Training,2026-12-10T15:45:26,0,0,0,0,0,0,0,
-b936a565,,Training,2026-12-12T12:48:53,0,0,0,0,0,0,0,
-bbbc0a5c,,Training,2026-12-12T11:42:24,0,0,0,0,0,0,0,
-bc0393f9,,Training,2026-12-12T11:45:34,0,0,0,0,0,0,0,
-c0ea3b05,,Training,2026-12-12T11:51:51,0,0,0,0,0,0,0,
-c634b49e,,Assessment,2026-12-12T12:48:57,0,0,0,0,0,0,0,
-e0f039ad,,Training,2026-12-12T11:32:52,0,0,0,0,0,0,0,
-e347ad3f,,Training,2026-12-10T15:44:36,0,0,0,0,0,0,0,
+sessionId,player,simulated,mode,startedAt,submitted,durationSeconds,correctActions,mistakes,accuracy,evidenceRecovered,score,grade
+2ed70843,Sam (first-time VR user),1,Training,2026-12-12T11:57:55,1,1509.597,58,6,0.906,1,0.944,A
+74509f36,Alex (rushed officer),1,Assessment,2026-12-12T12:43:05,1,455.117,33,18,0.647,0.833,0.722,C
+9cd44aa1,Sam (first-time VR user),1,Training,2026-12-12T10:52:30,1,2725.385,58,12,0.829,1,0.897,B
+b2ded216,Maria (trainee investigator),1,Training,2026-12-12T09:00:00,1,1443.547,56,9,0.862,1,0.917,A
+e33ba74c,Maria (trainee investigator),1,Assessment,2026-12-12T09:44:03,1,1010.425,52,5,0.912,1,0.947,A
+ebf73ff3,James (experienced CSI officer),1,Assessment,2026-12-12T10:20:53,1,696.567,56,2,0.966,1,0.979,A

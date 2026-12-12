@@ -81,6 +81,7 @@ tbody tr { cursor: pointer; }
     <label>Mode<select id="fMode"><option value="">All modes</option><option>Training</option><option>Assessment</option></select></label>
     <label>Player / persona<select id="fPlayer"><option value="">All players</option></select></label>
     <label>Sessions<select id="fDone"><option value="">All sessions</option><option value="1">Submitted only</option></select></label>
+    <label>Source<select id="fSrc"><option value="">Played and simulated</option><option value="sim">Simulated personas</option><option value="real">Played sessions</option></select></label>
   </div>
 
   <div class="tiles" id="tiles"></div>
@@ -136,97 +137,43 @@ tbody tr { cursor: pointer; }
 
 <script>
 const SESSIONS = [{
-    "sessionId": "09e5a5e2",
-    "mode": "Training",
-    "startedAt": "2026-12-12T11:17:42",
-    "events": [
-        {
-            "time": 75.015869140625,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 94.00701904296875,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 95.73971557617188,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 96.48649597167969,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 118.79141235351563,
-            "action": "DiscoverItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 175.21621704101563,
-            "action": "DiscoverItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        }
-    ]
-},
-{
     "version": 2,
-    "sessionId": "0a980491",
-    "player": "Automated test",
-    "mode": "Assessment",
-    "startedAt": "2026-12-12T13:25:30",
-    "endedAt": "2026-12-12T13:25:30",
+    "sessionId": "2ed70843",
+    "player": "Sam (first-time VR user)",
+    "simulated": true,
+    "mode": "Training",
+    "startedAt": "2026-12-12T11:57:55",
+    "endedAt": "2026-12-12T12:23:05",
     "submitted": true,
-    "durationSeconds": 0.0,
-    "correctActions": 9,
-    "mistakes": 3,
-    "accuracy": 0.75,
-    "evidenceRecovered": 0.0,
-    "score": 0.45000001788139346,
-    "grade": "F",
+    "durationSeconds": 1509.59716796875,
+    "correctActions": 58,
+    "mistakes": 6,
+    "accuracy": 0.90625,
+    "evidenceRecovered": 1.0,
+    "score": 0.9437500238418579,
+    "grade": "A",
     "evidence": [
         {
             "evidenceId": "E01",
             "name": "fingerprint on the wine glass",
-            "found": false,
-            "documented": false,
-            "collected": false,
-            "isSealed": false,
-            "complete": false,
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
             "contaminated": false,
             "integrityCompromised": false,
             "positionUndocumented": false,
-            "printQuality": 1.0
+            "printQuality": 0.4000000059604645
         },
         {
             "evidenceId": "E02",
             "name": "fingerprint on the safe door",
-            "found": false,
-            "documented": false,
-            "collected": false,
-            "isSealed": false,
-            "complete": false,
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
             "contaminated": false,
             "integrityCompromised": false,
             "positionUndocumented": false,
@@ -235,11 +182,11 @@ const SESSIONS = [{
         {
             "evidenceId": "E03",
             "name": "fibre on the window latch",
-            "found": false,
-            "documented": false,
-            "collected": false,
-            "isSealed": false,
-            "complete": false,
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
             "contaminated": false,
             "integrityCompromised": false,
             "positionUndocumented": false,
@@ -248,11 +195,11 @@ const SESSIONS = [{
         {
             "evidenceId": "E04",
             "name": "blood smear on the window sill",
-            "found": false,
-            "documented": false,
-            "collected": false,
-            "isSealed": false,
-            "complete": false,
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
             "contaminated": false,
             "integrityCompromised": false,
             "positionUndocumented": false,
@@ -261,11 +208,11 @@ const SESSIONS = [{
         {
             "evidenceId": "E05",
             "name": "muddy shoe mark",
-            "found": false,
-            "documented": false,
+            "found": true,
+            "documented": true,
             "collected": false,
             "isSealed": false,
-            "complete": false,
+            "complete": true,
             "contaminated": false,
             "integrityCompromised": false,
             "positionUndocumented": false,
@@ -277,26 +224,17 @@ const SESSIONS = [{
             "found": true,
             "documented": true,
             "collected": true,
-            "isSealed": false,
-            "complete": false,
+            "isSealed": true,
+            "complete": true,
             "contaminated": false,
-            "integrityCompromised": true,
+            "integrityCompromised": false,
             "positionUndocumented": false,
             "printQuality": 1.0
         }
     ],
     "events": [
         {
-            "time": 0.0,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": false,
-            "mistake": "EnteredWithoutSigningLog",
-            "note": "Sign the scene entry log first.",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
+            "time": 36.08251953125,
             "action": "SignEntryLog",
             "evidenceId": "",
             "correct": true,
@@ -305,7 +243,16 @@ const SESSIONS = [{
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 46.888370513916019,
+            "action": "PutOnGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 61.99006652832031,
             "action": "PutOnMask",
             "evidenceId": "",
             "correct": true,
@@ -314,7 +261,7 @@ const SESSIONS = [{
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 81.60087585449219,
             "action": "PutOnOvershoes",
             "evidenceId": "",
             "correct": true,
@@ -323,810 +270,599 @@ const SESSIONS = [{
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 152.30506896972657,
             "action": "DiscoverItem",
-            "evidenceId": "E06",
+            "evidenceId": "E01",
             "correct": true,
             "mistake": "",
             "note": "",
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 162.0586395263672,
             "action": "PlaceMarker",
-            "evidenceId": "E06",
+            "evidenceId": "E01",
             "correct": true,
             "mistake": "",
             "note": "",
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 189.96231079101563,
             "action": "PhotographOverall",
-            "evidenceId": "E06",
+            "evidenceId": "E01",
             "correct": true,
             "mistake": "",
             "note": "",
-            "value": -1.0
+            "value": 2.357311487197876
         },
         {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
+            "time": 214.54733276367188,
             "action": "PhotographCloseUp",
-            "evidenceId": "E06",
+            "evidenceId": "E01",
+            "correct": false,
+            "mistake": "CloseUpWithoutPriorPhotos",
+            "note": "Take the overall and mid-range photographs first.",
+            "value": 0.34098368883132937
+        },
+        {
+            "time": 226.6461181640625,
+            "action": "PhotographMidRange",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.2090609073638917
+        },
+        {
+            "time": 247.35365295410157,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.24109338223934174
+        },
+        {
+            "time": 292.9317321777344,
+            "action": "DevelopPrint",
+            "evidenceId": "E01",
             "correct": true,
             "mistake": "",
             "note": "",
             "value": -1.0
         },
         {
-            "time": 0.0,
-            "action": "CollectItem",
-            "evidenceId": "E06",
+            "time": 304.6816711425781,
+            "action": "DevelopPrint",
+            "evidenceId": "E01",
+            "correct": false,
+            "mistake": "OverPowdered",
+            "note": "Too much powder: the ridge detail is filling in.",
+            "value": -1.0
+        },
+        {
+            "time": 322.3204040527344,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.32539546489715578
+        },
+        {
+            "time": 334.0328369140625,
+            "action": "LiftPrint",
+            "evidenceId": "E01",
             "correct": true,
             "mistake": "",
             "note": "",
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 381.380615234375,
             "action": "PackageItem",
-            "evidenceId": "E06",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 397.15069580078127,
+            "action": "SealPackage",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 454.45257568359377,
+            "action": "DiscoverItem",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 466.76470947265627,
+            "action": "PlaceMarker",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 488.17724609375,
+            "action": "PhotographOverall",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.1408815383911135
+        },
+        {
+            "time": 510.39044189453127,
+            "action": "PhotographMidRange",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.131810188293457
+        },
+        {
+            "time": 522.1636352539063,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.40983983874320986
+        },
+        {
+            "time": 532.541259765625,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 557.1696166992188,
+            "action": "DevelopPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 569.6046142578125,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.5193098783493042
+        },
+        {
+            "time": 586.2214965820313,
+            "action": "LiftPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 623.3787841796875,
+            "action": "PackageItem",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 639.7401123046875,
+            "action": "SealPackage",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 676.4962158203125,
+            "action": "DiscoverItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 699.6312255859375,
+            "action": "PlaceMarker",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 736.18212890625,
+            "action": "PhotographOverall",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.0028634071350099
+        },
+        {
+            "time": 747.83837890625,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E03",
+            "correct": false,
+            "mistake": "CloseUpWithoutPriorPhotos",
+            "note": "Take the overall and mid-range photographs first.",
+            "value": 0.2600056231021881
+        },
+        {
+            "time": 761.0604248046875,
+            "action": "PhotographMidRange",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.1409016847610474
+        },
+        {
+            "time": 769.6670532226563,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E03",
+            "correct": false,
+            "mistake": "NoScaleInPhoto",
+            "note": "Close-up photos need the scale ruler placed next to the evidence.",
+            "value": 0.33020055294036868
+        },
+        {
+            "time": 793.947265625,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.5122734308242798
+        },
+        {
+            "time": 813.6205444335938,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 822.8269653320313,
+            "action": "CollectItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 863.5750122070313,
+            "action": "PackageItem",
+            "evidenceId": "E03",
             "correct": false,
             "mistake": "WrongPackaging",
-            "note": "The dropped leather glove should be packaged in a paper bag.",
+            "note": "The fibre on the window latch should be packaged in a paper bag.",
             "value": -1.0
         },
         {
-            "time": 0.0,
-            "action": "SubmitCase",
-            "evidenceId": "",
+            "time": 879.8914794921875,
+            "action": "PackageItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 894.7406616210938,
+            "action": "SealPackage",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 943.9276123046875,
+            "action": "DiscoverItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 960.77294921875,
+            "action": "PlaceMarker",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 977.547119140625,
+            "action": "PhotographOverall",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.3938467502593996
+        },
+        {
+            "time": 997.1268310546875,
+            "action": "PhotographMidRange",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.634169340133667
+        },
+        {
+            "time": 1009.71728515625,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E04",
             "correct": false,
-            "mistake": "SubmittedIncomplete",
-            "note": "Some evidence has not been found, or is not packaged and sealed yet.",
+            "mistake": "NoScaleInPhoto",
+            "note": "Close-up photos need the scale ruler placed next to the evidence.",
+            "value": 0.5316413640975952
+        },
+        {
+            "time": 1039.634765625,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.33917245268821719
+        },
+        {
+            "time": 1059.755859375,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
             "value": -1.0
-        }
-    ]
-},
-{
-    "sessionId": "15a74405",
-    "mode": "Training",
-    "startedAt": "2026-12-12T11:25:15",
-    "events": [
-        {
-            "time": 14.970518112182618,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
         },
         {
-            "time": 27.322303771972658,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 28.259674072265626,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 30.043777465820314,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 40.911869049072269,
-            "action": "DiscoverItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 81.8755874633789,
-            "action": "PlaceMarker",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        }
-    ]
-},
-{
-    "sessionId": "16e635e8",
-    "mode": "Training",
-    "startedAt": "2026-12-12T12:52:02",
-    "events": []
-},
-{
-    "sessionId": "1c9eb708",
-    "mode": "Training",
-    "startedAt": "2026-12-12T12:49:17",
-    "events": []
-},
-{
-    "sessionId": "335e2e08",
-    "mode": "Training",
-    "startedAt": "2026-12-12T12:51:38",
-    "events": [
-        {
-            "time": 0.0,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DevelopPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographDevelopedPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "LiftPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DevelopPrint",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographDevelopedPrint",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "LiftPrint",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "CollectItem",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
+            "time": 1079.12451171875,
             "action": "CollectItem",
             "evidenceId": "E04",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 1115.4287109375,
             "action": "PackageItem",
             "evidenceId": "E04",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 1127.337158203125,
             "action": "SealPackage",
             "evidenceId": "E04",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
+            "time": 1185.3807373046875,
             "action": "DiscoverItem",
             "evidenceId": "E05",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 1203.1708984375,
             "action": "PlaceMarker",
             "evidenceId": "E05",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 1212.3819580078125,
             "action": "PhotographOverall",
             "evidenceId": "E05",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 1.6584498882293702
         },
         {
-            "time": 0.0,
+            "time": 1252.8028564453125,
             "action": "PhotographMidRange",
             "evidenceId": "E05",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 0.928888201713562
         },
         {
-            "time": 0.0,
+            "time": 1277.9398193359375,
             "action": "PhotographCloseUp",
             "evidenceId": "E05",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 0.5097182989120483
         },
         {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
+            "time": 1312.6922607421875,
             "action": "DiscoverItem",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 1329.943603515625,
             "action": "PlaceMarker",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 1341.3895263671875,
             "action": "PhotographOverall",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 1.712257742881775
         },
         {
-            "time": 0.0,
+            "time": 1352.6365966796875,
             "action": "PhotographMidRange",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 1.3312547206878663
         },
         {
-            "time": 0.0,
+            "time": 1375.8350830078125,
             "action": "PhotographCloseUp",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 0.3087623715400696
         },
         {
-            "time": 0.0,
+            "time": 1391.68212890625,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1406.008056640625,
             "action": "CollectItem",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 1451.4010009765625,
             "action": "PackageItem",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 1472.4998779296875,
             "action": "SealPackage",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
+            "time": 1509.59716796875,
             "action": "SubmitCase",
             "evidenceId": "",
             "correct": true,
             "mistake": "",
-            "note": ""
-        }
-    ]
-},
-{
-    "sessionId": "3ef925df",
-    "mode": "Training",
-    "startedAt": "2026-12-12T11:30:55",
-    "events": [
-        {
-            "time": 16.140274047851564,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 29.704116821289064,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 34.767738342285159,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 36.20709991455078,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 47.06718444824219,
-            "action": "DiscoverItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        }
-    ]
-},
-{
-    "sessionId": "44494920",
-    "mode": "Training",
-    "startedAt": "2026-12-10T15:59:01",
-    "events": [
-        {
-            "time": 41.05073928833008,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 41.917503356933597,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 42.610233306884769,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 43.02941131591797,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 113.40818786621094,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 115.14920043945313,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 116.546142578125,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 153.8433380126953,
-            "action": "DiscoverItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 350.7611999511719,
-            "action": "DiscoverItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         }
     ]
 },
 {
     "version": 2,
-    "sessionId": "5cd9ca74",
-    "player": "Automated test",
-    "mode": "Training",
-    "startedAt": "2026-12-12T13:25:49",
-    "endedAt": "2026-12-12T13:25:50",
-    "submitted": false,
-    "durationSeconds": 0.021013259887695314,
-    "correctActions": 0,
-    "mistakes": 0,
-    "accuracy": 0.0,
-    "evidenceRecovered": 0.0,
-    "score": 0.0,
-    "grade": "F",
+    "sessionId": "74509f36",
+    "player": "Alex (rushed officer)",
+    "simulated": true,
+    "mode": "Assessment",
+    "startedAt": "2026-12-12T12:43:05",
+    "endedAt": "2026-12-12T12:50:40",
+    "submitted": true,
+    "durationSeconds": 455.1171875,
+    "correctActions": 33,
+    "mistakes": 18,
+    "accuracy": 0.6470588445663452,
+    "evidenceRecovered": 0.8333333134651184,
+    "score": 0.7215686440467835,
+    "grade": "C",
     "evidence": [
         {
             "evidenceId": "E01",
             "name": "fingerprint on the wine glass",
-            "found": false,
-            "documented": false,
-            "collected": false,
-            "isSealed": false,
-            "complete": false,
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
             "contaminated": false,
-            "integrityCompromised": false,
+            "integrityCompromised": true,
             "positionUndocumented": false,
-            "printQuality": 1.0
+            "printQuality": 0.4000000059604645
         },
         {
             "evidenceId": "E02",
             "name": "fingerprint on the safe door",
-            "found": false,
+            "found": true,
             "documented": false,
-            "collected": false,
-            "isSealed": false,
-            "complete": false,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
             "contaminated": false,
-            "integrityCompromised": false,
+            "integrityCompromised": true,
             "positionUndocumented": false,
-            "printQuality": 1.0
+            "printQuality": 0.4000000059604645
         },
         {
             "evidenceId": "E03",
             "name": "fibre on the window latch",
-            "found": false,
-            "documented": false,
-            "collected": false,
-            "isSealed": false,
-            "complete": false,
-            "contaminated": false,
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": true,
             "integrityCompromised": false,
             "positionUndocumented": false,
             "printQuality": 1.0
@@ -1147,11 +883,11 @@ const SESSIONS = [{
         {
             "evidenceId": "E05",
             "name": "muddy shoe mark",
-            "found": false,
-            "documented": false,
+            "found": true,
+            "documented": true,
             "collected": false,
             "isSealed": false,
-            "complete": false,
+            "complete": true,
             "contaminated": false,
             "integrityCompromised": false,
             "positionUndocumented": false,
@@ -1160,33 +896,1223 @@ const SESSIONS = [{
         {
             "evidenceId": "E06",
             "name": "dropped leather glove",
-            "found": false,
+            "found": true,
             "documented": false,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": true,
+            "integrityCompromised": false,
+            "positionUndocumented": true,
+            "printQuality": 1.0
+        }
+    ],
+    "events": [
+        {
+            "time": 12.096250534057618,
+            "action": "SignEntryLog",
+            "evidenceId": "",
+            "correct": false,
+            "mistake": "EnteredWithoutSigningLog",
+            "note": "Entered the scene without signing the log and wearing full PPE.",
+            "value": -1.0
+        },
+        {
+            "time": 26.76471710205078,
+            "action": "SignEntryLog",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 32.23045349121094,
+            "action": "PutOnGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 37.15694046020508,
+            "action": "PutOnMask",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 40.81088638305664,
+            "action": "PutOnOvershoes",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 62.70597457885742,
+            "action": "DiscoverItem",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 70.14586639404297,
+            "action": "PlaceMarker",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 82.844970703125,
+            "action": "PhotographOverall",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.7165104150772095
+        },
+        {
+            "time": 89.21441650390625,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E01",
+            "correct": false,
+            "mistake": "CloseUpWithoutPriorPhotos",
+            "note": "Take the overall and mid-range photographs first.",
+            "value": 0.5111017823219299
+        },
+        {
+            "time": 103.3215103149414,
+            "action": "PhotographMidRange",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.7975057363510132
+        },
+        {
+            "time": 114.60002899169922,
+            "action": "DevelopPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 118.28224182128906,
+            "action": "DevelopPrint",
+            "evidenceId": "E01",
+            "correct": false,
+            "mistake": "OverPowdered",
+            "note": "Too much powder: the ridge detail is filling in.",
+            "value": -1.0
+        },
+        {
+            "time": 126.48554229736328,
+            "action": "LiftPrint",
+            "evidenceId": "E01",
+            "correct": false,
+            "mistake": "LiftedBeforePhotographing",
+            "note": "Photograph the developed print before lifting it.",
+            "value": -1.0
+        },
+        {
+            "time": 131.83499145507813,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.5772320032119751
+        },
+        {
+            "time": 151.49066162109376,
+            "action": "PackageItem",
+            "evidenceId": "E01",
+            "correct": false,
+            "mistake": "WrongPackaging",
+            "note": "The fingerprint on the wine glass should be packaged in a paper bag.",
+            "value": -1.0
+        },
+        {
+            "time": 159.47390747070313,
+            "action": "SealPackage",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 176.5699005126953,
+            "action": "DiscoverItem",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 181.11764526367188,
+            "action": "PhotographOverall",
+            "evidenceId": "E02",
+            "correct": false,
+            "mistake": "StepOutOfOrder",
+            "note": "Place a numbered marker before photographing.",
+            "value": 1.6194342374801636
+        },
+        {
+            "time": 188.7533416748047,
+            "action": "PlaceMarker",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 195.1908416748047,
+            "action": "PhotographMidRange",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.3911049365997315
+        },
+        {
+            "time": 209.752197265625,
+            "action": "DevelopPrint",
+            "evidenceId": "E02",
+            "correct": false,
+            "mistake": "StepOutOfOrder",
+            "note": "Mark and photograph the surface before powdering.",
+            "value": -1.0
+        },
+        {
+            "time": 212.1398468017578,
+            "action": "DevelopPrint",
+            "evidenceId": "E02",
+            "correct": false,
+            "mistake": "OverPowdered",
+            "note": "Too much powder: the ridge detail is filling in.",
+            "value": -1.0
+        },
+        {
+            "time": 222.0931854248047,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.39096465706825259
+        },
+        {
+            "time": 228.33168029785157,
+            "action": "LiftPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 240.4223175048828,
+            "action": "PackageItem",
+            "evidenceId": "E02",
+            "correct": false,
+            "mistake": "WrongPackaging",
+            "note": "The fingerprint on the safe door should be packaged in a paper bag.",
+            "value": -1.0
+        },
+        {
+            "time": 248.01608276367188,
+            "action": "SealPackage",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 265.83038330078127,
+            "action": "DiscoverItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 277.2119140625,
+            "action": "PhotographOverall",
+            "evidenceId": "E03",
+            "correct": false,
+            "mistake": "StepOutOfOrder",
+            "note": "Place a numbered marker before photographing.",
+            "value": 2.7129108905792238
+        },
+        {
+            "time": 283.7500305175781,
+            "action": "PlaceMarker",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 293.92919921875,
+            "action": "PhotographMidRange",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.235048770904541
+        },
+        {
+            "time": 299.4510192871094,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.3280596137046814
+        },
+        {
+            "time": 304.2920837402344,
+            "action": "CollectItem",
+            "evidenceId": "E03",
+            "correct": false,
+            "mistake": "CrossContamination",
+            "note": "Change your gloves before handling a new item.",
+            "value": -1.0
+        },
+        {
+            "time": 314.1901550292969,
+            "action": "PackageItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 318.4938049316406,
+            "action": "SealPackage",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 336.7685852050781,
+            "action": "DiscoverItem",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 347.3487243652344,
+            "action": "PhotographOverall",
+            "evidenceId": "E05",
+            "correct": false,
+            "mistake": "StepOutOfOrder",
+            "note": "Place a numbered marker before photographing.",
+            "value": 1.7412331104278565
+        },
+        {
+            "time": 355.3090515136719,
+            "action": "PlaceMarker",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 363.9425354003906,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E05",
+            "correct": false,
+            "mistake": "CloseUpWithoutPriorPhotos",
+            "note": "Take the overall and mid-range photographs first.",
+            "value": 0.558385968208313
+        },
+        {
+            "time": 371.00341796875,
+            "action": "PhotographMidRange",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.7466084957122803
+        },
+        {
+            "time": 382.74676513671877,
+            "action": "DiscoverItem",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 387.2625732421875,
+            "action": "HandleItem",
+            "evidenceId": "E06",
+            "correct": false,
+            "mistake": "CrossContamination",
+            "note": "Gloves were not changed after handling another item.",
+            "value": -1.0
+        },
+        {
+            "time": 387.2625732421875,
+            "action": "HandleItem",
+            "evidenceId": "E06",
+            "correct": false,
+            "mistake": "MovedBeforePhotographing",
+            "note": "The item was moved before it was marked and photographed.",
+            "value": -1.0
+        },
+        {
+            "time": 394.2321472167969,
+            "action": "PlaceMarker",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 401.7984619140625,
+            "action": "PhotographOverall",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.0767486095428469
+        },
+        {
+            "time": 406.8962707519531,
+            "action": "PhotographMidRange",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.3073649406433106
+        },
+        {
+            "time": 411.81341552734377,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E06",
+            "correct": false,
+            "mistake": "NoScaleInPhoto",
+            "note": "Close-up photos need the scale ruler placed next to the evidence.",
+            "value": 0.599927544593811
+        },
+        {
+            "time": 418.0550231933594,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 421.93658447265627,
+            "action": "CollectItem",
+            "evidenceId": "E06",
+            "correct": false,
+            "mistake": "MovedBeforePhotographing",
+            "note": "Mark and photograph the item before collecting it.",
+            "value": -1.0
+        },
+        {
+            "time": 437.5254211425781,
+            "action": "PackageItem",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 443.3323669433594,
+            "action": "SealPackage",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 455.1171875,
+            "action": "SubmitCase",
+            "evidenceId": "",
+            "correct": false,
+            "mistake": "SubmittedIncomplete",
+            "note": "Some evidence has not been found, or is not packaged and sealed yet.",
+            "value": -1.0
+        }
+    ]
+},
+{
+    "version": 2,
+    "sessionId": "9cd44aa1",
+    "player": "Sam (first-time VR user)",
+    "simulated": true,
+    "mode": "Training",
+    "startedAt": "2026-12-12T10:52:30",
+    "endedAt": "2026-12-12T11:37:55",
+    "submitted": true,
+    "durationSeconds": 2725.38525390625,
+    "correctActions": 58,
+    "mistakes": 12,
+    "accuracy": 0.8285714387893677,
+    "evidenceRecovered": 1.0,
+    "score": 0.8971428871154785,
+    "grade": "B",
+    "evidence": [
+        {
+            "evidenceId": "E01",
+            "name": "fingerprint on the wine glass",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E02",
+            "name": "fingerprint on the safe door",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 0.4000000059604645
+        },
+        {
+            "evidenceId": "E03",
+            "name": "fibre on the window latch",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E04",
+            "name": "blood smear on the window sill",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E05",
+            "name": "muddy shoe mark",
+            "found": true,
+            "documented": true,
             "collected": false,
             "isSealed": false,
-            "complete": false,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E06",
+            "name": "dropped leather glove",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
             "contaminated": false,
             "integrityCompromised": false,
             "positionUndocumented": false,
             "printQuality": 1.0
         }
     ],
-    "events": []
+    "events": [
+        {
+            "time": 85.70404815673828,
+            "action": "SignEntryLog",
+            "evidenceId": "",
+            "correct": false,
+            "mistake": "EnteredWithoutSigningLog",
+            "note": "You must sign the entry log and put on gloves, mask and overshoes before entering the scene.",
+            "value": -1.0
+        },
+        {
+            "time": 122.10926818847656,
+            "action": "SignEntryLog",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 153.5589599609375,
+            "action": "PutOnGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 190.32553100585938,
+            "action": "PutOnMask",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 234.3214874267578,
+            "action": "PutOnOvershoes",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 371.83544921875,
+            "action": "DiscoverItem",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 413.9840087890625,
+            "action": "PlaceMarker",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 466.6584777832031,
+            "action": "PhotographOverall",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.9262809753417969
+        },
+        {
+            "time": 510.82855224609377,
+            "action": "PhotographMidRange",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.9539055228233337
+        },
+        {
+            "time": 516.5406494140625,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E01",
+            "correct": false,
+            "mistake": "NoScaleInPhoto",
+            "note": "Close-up photos need the scale ruler placed next to the evidence.",
+            "value": 0.5402774810791016
+        },
+        {
+            "time": 559.347900390625,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.5715285539627075
+        },
+        {
+            "time": 608.2333984375,
+            "action": "DevelopPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 669.7021484375,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.31540733575820925
+        },
+        {
+            "time": 705.9500732421875,
+            "action": "LiftPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 773.42822265625,
+            "action": "PackageItem",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 787.6102294921875,
+            "action": "SealPackage",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 824.9273681640625,
+            "action": "DiscoverItem",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 838.1624145507813,
+            "action": "PlaceMarker",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 879.8081665039063,
+            "action": "PhotographOverall",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.1986775398254396
+        },
+        {
+            "time": 890.2782592773438,
+            "action": "PhotographMidRange",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.50300931930542
+        },
+        {
+            "time": 897.8016357421875,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E02",
+            "correct": false,
+            "mistake": "NoScaleInPhoto",
+            "note": "Close-up photos need the scale ruler placed next to the evidence.",
+            "value": 0.5444501042366028
+        },
+        {
+            "time": 931.7698974609375,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.3614547848701477
+        },
+        {
+            "time": 940.0881958007813,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1014.5179443359375,
+            "action": "DevelopPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1029.5369873046875,
+            "action": "DevelopPrint",
+            "evidenceId": "E02",
+            "correct": false,
+            "mistake": "OverPowdered",
+            "note": "Too much powder: the ridge detail is filling in.",
+            "value": -1.0
+        },
+        {
+            "time": 1096.5863037109375,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.24146384000778199
+        },
+        {
+            "time": 1121.480712890625,
+            "action": "LiftPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1199.876220703125,
+            "action": "PackageItem",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1212.5872802734375,
+            "action": "SealPackage",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1269.24658203125,
+            "action": "DiscoverItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1291.7298583984375,
+            "action": "PlaceMarker",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1306.3787841796875,
+            "action": "PhotographOverall",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.827893853187561
+        },
+        {
+            "time": 1344.9049072265625,
+            "action": "PhotographMidRange",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.9733514785766602
+        },
+        {
+            "time": 1396.3448486328125,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.3683284521102905
+        },
+        {
+            "time": 1409.8304443359375,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1432.8858642578125,
+            "action": "CollectItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1484.484130859375,
+            "action": "PackageItem",
+            "evidenceId": "E03",
+            "correct": false,
+            "mistake": "WrongPackaging",
+            "note": "The fibre on the window latch should be packaged in a paper bag.",
+            "value": -1.0
+        },
+        {
+            "time": 1497.0947265625,
+            "action": "PackageItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1506.423095703125,
+            "action": "SealPackage",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1670.66552734375,
+            "action": "DiscoverItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1702.072998046875,
+            "action": "PhotographOverall",
+            "evidenceId": "E04",
+            "correct": false,
+            "mistake": "StepOutOfOrder",
+            "note": "Place a numbered marker before photographing.",
+            "value": 2.2556464672088625
+        },
+        {
+            "time": 1726.6405029296875,
+            "action": "PlaceMarker",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1762.02685546875,
+            "action": "PhotographOverall",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.3951539993286135
+        },
+        {
+            "time": 1809.18505859375,
+            "action": "PhotographMidRange",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.7728638648986816
+        },
+        {
+            "time": 1818.046875,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E04",
+            "correct": false,
+            "mistake": "NoScaleInPhoto",
+            "note": "Close-up photos need the scale ruler placed next to the evidence.",
+            "value": 0.15000000596046449
+        },
+        {
+            "time": 1860.5433349609375,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.26518940925598147
+        },
+        {
+            "time": 1876.468017578125,
+            "action": "CollectItem",
+            "evidenceId": "E04",
+            "correct": false,
+            "mistake": "CrossContamination",
+            "note": "Change your gloves before handling a new item.",
+            "value": -1.0
+        },
+        {
+            "time": 1896.986572265625,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1917.89453125,
+            "action": "CollectItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1968.99560546875,
+            "action": "PackageItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 2009.2608642578125,
+            "action": "SealPackage",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 2082.35986328125,
+            "action": "DiscoverItem",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 2113.12109375,
+            "action": "PhotographOverall",
+            "evidenceId": "E05",
+            "correct": false,
+            "mistake": "StepOutOfOrder",
+            "note": "Place a numbered marker before photographing.",
+            "value": 2.013414144515991
+        },
+        {
+            "time": 2134.0966796875,
+            "action": "PlaceMarker",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 2152.138671875,
+            "action": "PhotographOverall",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.710680603981018
+        },
+        {
+            "time": 2171.51513671875,
+            "action": "PhotographMidRange",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.4024345874786378
+        },
+        {
+            "time": 2180.94287109375,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.4951404333114624
+        },
+        {
+            "time": 2266.45703125,
+            "action": "DiscoverItem",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 2297.6787109375,
+            "action": "PhotographOverall",
+            "evidenceId": "E06",
+            "correct": false,
+            "mistake": "StepOutOfOrder",
+            "note": "Place a numbered marker before photographing.",
+            "value": 1.8891183137893677
+        },
+        {
+            "time": 2311.787841796875,
+            "action": "PlaceMarker",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 2343.96826171875,
+            "action": "PhotographOverall",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.7795023918151857
+        },
+        {
+            "time": 2377.1630859375,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E06",
+            "correct": false,
+            "mistake": "CloseUpWithoutPriorPhotos",
+            "note": "Take the overall and mid-range photographs first.",
+            "value": 0.2379094809293747
+        },
+        {
+            "time": 2452.72412109375,
+            "action": "PhotographMidRange",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.053559422492981
+        },
+        {
+            "time": 2466.333740234375,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E06",
+            "correct": false,
+            "mistake": "NoScaleInPhoto",
+            "note": "Close-up photos need the scale ruler placed next to the evidence.",
+            "value": 0.3859643042087555
+        },
+        {
+            "time": 2516.45361328125,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.2152932733297348
+        },
+        {
+            "time": 2547.795166015625,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 2580.35498046875,
+            "action": "CollectItem",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 2628.862060546875,
+            "action": "PackageItem",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 2658.0859375,
+            "action": "SealPackage",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 2725.38525390625,
+            "action": "SubmitCase",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        }
+    ]
 },
 {
     "version": 2,
-    "sessionId": "5e886301",
-    "player": "Automated test",
+    "sessionId": "b2ded216",
+    "player": "Maria (trainee investigator)",
+    "simulated": true,
     "mode": "Training",
-    "startedAt": "2026-12-12T13:25:25",
-    "endedAt": "2026-12-12T13:25:25",
+    "startedAt": "2026-12-12T09:00:00",
+    "endedAt": "2026-12-12T09:24:03",
     "submitted": true,
-    "durationSeconds": 0.0,
-    "correctActions": 60,
-    "mistakes": 0,
-    "accuracy": 1.0,
+    "durationSeconds": 1443.5474853515625,
+    "correctActions": 56,
+    "mistakes": 9,
+    "accuracy": 0.8615384697914124,
     "evidenceRecovered": 1.0,
-    "score": 1.0,
+    "score": 0.9169231057167053,
     "grade": "A",
     "evidence": [
         {
@@ -1213,6 +2139,1302 @@ const SESSIONS = [{
             "contaminated": false,
             "integrityCompromised": false,
             "positionUndocumented": false,
+            "printQuality": 0.4000000059604645
+        },
+        {
+            "evidenceId": "E03",
+            "name": "fibre on the window latch",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E04",
+            "name": "blood smear on the window sill",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": true,
+            "integrityCompromised": false,
+            "positionUndocumented": true,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E05",
+            "name": "muddy shoe mark",
+            "found": true,
+            "documented": true,
+            "collected": false,
+            "isSealed": false,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E06",
+            "name": "dropped leather glove",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        }
+    ],
+    "events": [
+        {
+            "time": 32.06900405883789,
+            "action": "SignEntryLog",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 47.37925338745117,
+            "action": "PutOnGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 69.87579345703125,
+            "action": "PutOnMask",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 80.6338119506836,
+            "action": "PutOnOvershoes",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 157.5330810546875,
+            "action": "DiscoverItem",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 171.86814880371095,
+            "action": "PlaceMarker",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 190.77761840820313,
+            "action": "PhotographOverall",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.8335448503494263
+        },
+        {
+            "time": 203.23336791992188,
+            "action": "PhotographMidRange",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.3391945362091065
+        },
+        {
+            "time": 224.37828063964845,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.6623661518096924
+        },
+        {
+            "time": 261.8255920410156,
+            "action": "DevelopPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 274.0547180175781,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.33330485224723818
+        },
+        {
+            "time": 289.7933044433594,
+            "action": "LiftPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 322.0392761230469,
+            "action": "PackageItem",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 333.2919006347656,
+            "action": "SealPackage",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 388.43927001953127,
+            "action": "DiscoverItem",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 407.7463684082031,
+            "action": "PlaceMarker",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 419.2896728515625,
+            "action": "PhotographOverall",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.6955140829086304
+        },
+        {
+            "time": 438.9530944824219,
+            "action": "PhotographMidRange",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.1911455392837525
+        },
+        {
+            "time": 459.7171325683594,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.5519431829452515
+        },
+        {
+            "time": 505.90826416015627,
+            "action": "DevelopPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 512.9126586914063,
+            "action": "DevelopPrint",
+            "evidenceId": "E02",
+            "correct": false,
+            "mistake": "OverPowdered",
+            "note": "Too much powder: the ridge detail is filling in.",
+            "value": -1.0
+        },
+        {
+            "time": 535.7974853515625,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.2171531468629837
+        },
+        {
+            "time": 555.135986328125,
+            "action": "LiftPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 607.2539672851563,
+            "action": "PackageItem",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 627.6006469726563,
+            "action": "SealPackage",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 670.6813354492188,
+            "action": "DiscoverItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 687.028564453125,
+            "action": "PhotographOverall",
+            "evidenceId": "E03",
+            "correct": false,
+            "mistake": "StepOutOfOrder",
+            "note": "Place a numbered marker before photographing.",
+            "value": 1.8024834394454957
+        },
+        {
+            "time": 699.5382080078125,
+            "action": "PlaceMarker",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 733.0291748046875,
+            "action": "PhotographOverall",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.285977363586426
+        },
+        {
+            "time": 753.0205688476563,
+            "action": "PhotographMidRange",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.6865671277046204
+        },
+        {
+            "time": 770.2330932617188,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.36072540283203127
+        },
+        {
+            "time": 785.2149658203125,
+            "action": "CollectItem",
+            "evidenceId": "E03",
+            "correct": false,
+            "mistake": "CrossContamination",
+            "note": "Change your gloves before handling a new item.",
+            "value": -1.0
+        },
+        {
+            "time": 803.7998046875,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 814.1544799804688,
+            "action": "CollectItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 847.0897216796875,
+            "action": "PackageItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 869.7667846679688,
+            "action": "SealPackage",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 906.977294921875,
+            "action": "DiscoverItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 929.233154296875,
+            "action": "HandleItem",
+            "evidenceId": "E04",
+            "correct": false,
+            "mistake": "CrossContamination",
+            "note": "Gloves were not changed after handling another item.",
+            "value": -1.0
+        },
+        {
+            "time": 929.233154296875,
+            "action": "HandleItem",
+            "evidenceId": "E04",
+            "correct": false,
+            "mistake": "MovedBeforePhotographing",
+            "note": "The item was moved before it was marked and photographed.",
+            "value": -1.0
+        },
+        {
+            "time": 949.9048461914063,
+            "action": "PlaceMarker",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 969.882568359375,
+            "action": "PhotographOverall",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.5981943607330324
+        },
+        {
+            "time": 989.2791748046875,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E04",
+            "correct": false,
+            "mistake": "CloseUpWithoutPriorPhotos",
+            "note": "Take the overall and mid-range photographs first.",
+            "value": 0.3769155740737915
+        },
+        {
+            "time": 999.69775390625,
+            "action": "PhotographMidRange",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.9244533777236939
+        },
+        {
+            "time": 1015.9928588867188,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.49118852615356448
+        },
+        {
+            "time": 1025.752197265625,
+            "action": "CollectItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1053.770751953125,
+            "action": "PackageItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1064.1552734375,
+            "action": "SealPackage",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1106.5494384765625,
+            "action": "DiscoverItem",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1117.314208984375,
+            "action": "PlaceMarker",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1137.5623779296875,
+            "action": "PhotographOverall",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.9109158515930177
+        },
+        {
+            "time": 1154.929443359375,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E05",
+            "correct": false,
+            "mistake": "CloseUpWithoutPriorPhotos",
+            "note": "Take the overall and mid-range photographs first.",
+            "value": 0.3094880282878876
+        },
+        {
+            "time": 1168.5782470703125,
+            "action": "PhotographMidRange",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.6078004837036133
+        },
+        {
+            "time": 1185.52880859375,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.23263278603553773
+        },
+        {
+            "time": 1226.33203125,
+            "action": "DiscoverItem",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1245.0841064453125,
+            "action": "PhotographOverall",
+            "evidenceId": "E06",
+            "correct": false,
+            "mistake": "StepOutOfOrder",
+            "note": "Place a numbered marker before photographing.",
+            "value": 1.719140887260437
+        },
+        {
+            "time": 1267.57275390625,
+            "action": "PlaceMarker",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1284.32373046875,
+            "action": "PhotographOverall",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.412363290786743
+        },
+        {
+            "time": 1300.4647216796875,
+            "action": "PhotographMidRange",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.9814866781234741
+        },
+        {
+            "time": 1328.14599609375,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.2805650234222412
+        },
+        {
+            "time": 1351.252685546875,
+            "action": "CollectItem",
+            "evidenceId": "E06",
+            "correct": false,
+            "mistake": "CrossContamination",
+            "note": "Change your gloves before handling a new item.",
+            "value": -1.0
+        },
+        {
+            "time": 1366.2393798828125,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1377.10400390625,
+            "action": "CollectItem",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1402.0108642578125,
+            "action": "PackageItem",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1415.52978515625,
+            "action": "SealPackage",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1443.5474853515625,
+            "action": "SubmitCase",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        }
+    ]
+},
+{
+    "version": 2,
+    "sessionId": "e33ba74c",
+    "player": "Maria (trainee investigator)",
+    "simulated": true,
+    "mode": "Assessment",
+    "startedAt": "2026-12-12T09:44:03",
+    "endedAt": "2026-12-12T10:00:53",
+    "submitted": true,
+    "durationSeconds": 1010.4248657226563,
+    "correctActions": 52,
+    "mistakes": 5,
+    "accuracy": 0.9122806787490845,
+    "evidenceRecovered": 1.0,
+    "score": 0.9473684430122376,
+    "grade": "A",
+    "evidence": [
+        {
+            "evidenceId": "E01",
+            "name": "fingerprint on the wine glass",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E02",
+            "name": "fingerprint on the safe door",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 0.4000000059604645
+        },
+        {
+            "evidenceId": "E03",
+            "name": "fibre on the window latch",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E04",
+            "name": "blood smear on the window sill",
+            "found": true,
+            "documented": false,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": true,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E05",
+            "name": "muddy shoe mark",
+            "found": true,
+            "documented": true,
+            "collected": false,
+            "isSealed": false,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E06",
+            "name": "dropped leather glove",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": true,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        }
+    ],
+    "events": [
+        {
+            "time": 35.581146240234378,
+            "action": "SignEntryLog",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 44.27758026123047,
+            "action": "PutOnGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 52.62455368041992,
+            "action": "PutOnMask",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 65.81362915039063,
+            "action": "PutOnOvershoes",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 107.60021209716797,
+            "action": "DiscoverItem",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 121.50790405273438,
+            "action": "PlaceMarker",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 135.5486297607422,
+            "action": "PhotographOverall",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.6030654907226564
+        },
+        {
+            "time": 142.76808166503907,
+            "action": "PhotographMidRange",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.3753432035446168
+        },
+        {
+            "time": 153.99749755859376,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.5009949803352356
+        },
+        {
+            "time": 186.9590606689453,
+            "action": "DevelopPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 200.0554656982422,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.48326149582862856
+        },
+        {
+            "time": 208.43299865722657,
+            "action": "LiftPrint",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 250.16966247558595,
+            "action": "PackageItem",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 262.7359619140625,
+            "action": "SealPackage",
+            "evidenceId": "E01",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 293.87200927734377,
+            "action": "DiscoverItem",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 301.5506591796875,
+            "action": "PlaceMarker",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 323.39019775390627,
+            "action": "PhotographOverall",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.8807156085968018
+        },
+        {
+            "time": 331.8106689453125,
+            "action": "PhotographMidRange",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.2958778142929078
+        },
+        {
+            "time": 344.11846923828127,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.4271143674850464
+        },
+        {
+            "time": 353.6557312011719,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 384.7456359863281,
+            "action": "DevelopPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 391.23052978515627,
+            "action": "DevelopPrint",
+            "evidenceId": "E02",
+            "correct": false,
+            "mistake": "OverPowdered",
+            "note": "Too much powder: the ridge detail is filling in.",
+            "value": -1.0
+        },
+        {
+            "time": 404.1202697753906,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.39701613783836367
+        },
+        {
+            "time": 419.7657165527344,
+            "action": "LiftPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 448.0489501953125,
+            "action": "PackageItem",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 457.4659118652344,
+            "action": "SealPackage",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 482.44366455078127,
+            "action": "DiscoverItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 493.3736877441406,
+            "action": "PlaceMarker",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 517.9940185546875,
+            "action": "PhotographOverall",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.589596748352051
+        },
+        {
+            "time": 541.3587036132813,
+            "action": "PhotographMidRange",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.8686307668685913
+        },
+        {
+            "time": 550.215087890625,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.2150035947561264
+        },
+        {
+            "time": 562.7689208984375,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 574.2777709960938,
+            "action": "CollectItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 600.0735473632813,
+            "action": "PackageItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 613.5060424804688,
+            "action": "SealPackage",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 673.4760131835938,
+            "action": "DiscoverItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 683.1078491210938,
+            "action": "PlaceMarker",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 696.9234008789063,
+            "action": "PhotographOverall",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.7079496383666993
+        },
+        {
+            "time": 709.4486694335938,
+            "action": "PhotographMidRange",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.5088250637054444
+        },
+        {
+            "time": 724.0936889648438,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 736.9705200195313,
+            "action": "CollectItem",
+            "evidenceId": "E04",
+            "correct": false,
+            "mistake": "MovedBeforePhotographing",
+            "note": "Mark and photograph the item before collecting it.",
+            "value": -1.0
+        },
+        {
+            "time": 764.2841186523438,
+            "action": "PackageItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 773.8855590820313,
+            "action": "SealPackage",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 798.7571411132813,
+            "action": "DiscoverItem",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 814.7186279296875,
+            "action": "PhotographOverall",
+            "evidenceId": "E05",
+            "correct": false,
+            "mistake": "StepOutOfOrder",
+            "note": "Place a numbered marker before photographing.",
+            "value": 1.9051622152328492
+        },
+        {
+            "time": 827.0966796875,
+            "action": "PlaceMarker",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 839.8973999023438,
+            "action": "PhotographMidRange",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.5117462873458863
+        },
+        {
+            "time": 854.3071899414063,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.35206350684165957
+        },
+        {
+            "time": 881.1106567382813,
+            "action": "DiscoverItem",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 895.8770751953125,
+            "action": "PhotographOverall",
+            "evidenceId": "E06",
+            "correct": false,
+            "mistake": "StepOutOfOrder",
+            "note": "Place a numbered marker before photographing.",
+            "value": 2.3027491569519045
+        },
+        {
+            "time": 905.0130615234375,
+            "action": "PlaceMarker",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 913.4222412109375,
+            "action": "PhotographMidRange",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.416899561882019
+        },
+        {
+            "time": 926.9509887695313,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.2327541559934616
+        },
+        {
+            "time": 942.3655395507813,
+            "action": "CollectItem",
+            "evidenceId": "E06",
+            "correct": false,
+            "mistake": "CrossContamination",
+            "note": "Change your gloves before handling a new item.",
+            "value": -1.0
+        },
+        {
+            "time": 966.4652709960938,
+            "action": "PackageItem",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 974.5413818359375,
+            "action": "SealPackage",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 1010.4248657226563,
+            "action": "SubmitCase",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        }
+    ]
+},
+{
+    "version": 2,
+    "sessionId": "ebf73ff3",
+    "player": "James (experienced CSI officer)",
+    "simulated": true,
+    "mode": "Assessment",
+    "startedAt": "2026-12-12T10:20:53",
+    "endedAt": "2026-12-12T10:32:30",
+    "submitted": true,
+    "durationSeconds": 696.5671997070313,
+    "correctActions": 56,
+    "mistakes": 2,
+    "accuracy": 0.9655172228813171,
+    "evidenceRecovered": 1.0,
+    "score": 0.9793103337287903,
+    "grade": "A",
+    "evidence": [
+        {
+            "evidenceId": "E01",
+            "name": "fingerprint on the wine glass",
+            "found": true,
+            "documented": false,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
+            "printQuality": 1.0
+        },
+        {
+            "evidenceId": "E02",
+            "name": "fingerprint on the safe door",
+            "found": true,
+            "documented": true,
+            "collected": true,
+            "isSealed": true,
+            "complete": true,
+            "contaminated": false,
+            "integrityCompromised": false,
+            "positionUndocumented": false,
             "printQuality": 1.0
         },
         {
@@ -1270,7 +3492,7 @@ const SESSIONS = [{
     ],
     "events": [
         {
-            "time": 0.0,
+            "time": 23.719417572021486,
             "action": "SignEntryLog",
             "evidenceId": "",
             "correct": true,
@@ -1279,7 +3501,7 @@ const SESSIONS = [{
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 31.463916778564454,
             "action": "PutOnGloves",
             "evidenceId": "",
             "correct": true,
@@ -1288,7 +3510,7 @@ const SESSIONS = [{
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 37.25813674926758,
             "action": "PutOnMask",
             "evidenceId": "",
             "correct": true,
@@ -1297,7 +3519,7 @@ const SESSIONS = [{
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 46.1568603515625,
             "action": "PutOnOvershoes",
             "evidenceId": "",
             "correct": true,
@@ -1306,7 +3528,7 @@ const SESSIONS = [{
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 87.06175994873047,
             "action": "DiscoverItem",
             "evidenceId": "E01",
             "correct": true,
@@ -1315,7 +3537,7 @@ const SESSIONS = [{
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 95.42464447021485,
             "action": "PlaceMarker",
             "evidenceId": "E01",
             "correct": true,
@@ -1324,1859 +3546,476 @@ const SESSIONS = [{
             "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 101.35647583007813,
             "action": "PhotographOverall",
             "evidenceId": "E01",
             "correct": true,
             "mistake": "",
             "note": "",
-            "value": -1.0
+            "value": 2.515896797180176
         },
         {
-            "time": 0.0,
+            "time": 110.2680435180664,
             "action": "PhotographMidRange",
             "evidenceId": "E01",
             "correct": true,
             "mistake": "",
             "note": "",
-            "value": -1.0
+            "value": 1.1952483654022217
         },
         {
-            "time": 0.0,
+            "time": 115.37674713134766,
             "action": "PhotographCloseUp",
             "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
+            "correct": false,
+            "mistake": "NoScaleInPhoto",
+            "note": "Close-up photos need the scale ruler placed next to the evidence.",
+            "value": 0.2933505177497864
         },
         {
-            "time": 0.0,
+            "time": 135.04266357421876,
             "action": "DevelopPrint",
             "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographDevelopedPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "LiftPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "DevelopPrint",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographDevelopedPrint",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "LiftPrint",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "CollectItem",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "CollectItem",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E05",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E05",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E05",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E05",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E05",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "CollectItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        },
-        {
-            "time": 0.0,
-            "action": "SubmitCase",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": "",
-            "value": -1.0
-        }
-    ]
-},
-{
-    "sessionId": "68c2715a",
-    "mode": "Training",
-    "startedAt": "2026-12-12T12:09:04",
-    "events": [
-        {
-            "time": 6.279751777648926,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 14.659276008605957,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 15.996687889099121,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 17.205299377441408,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 27.31084442138672,
-            "action": "DiscoverItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 46.65617370605469,
-            "action": "PlaceMarker",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 62.05052947998047,
-            "action": "PhotographOverall",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 66.54767608642578,
-            "action": "PhotographMidRange",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 93.07574462890625,
-            "action": "DiscoverItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 143.9750213623047,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 428.3191833496094,
-            "action": "DevelopPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 473.3612365722656,
-            "action": "PhotographDevelopedPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 588.581298828125,
-            "action": "LiftPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 680.8284301757813,
-            "action": "PackageItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 709.187744140625,
-            "action": "SealPackage",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 751.0679321289063,
-            "action": "PlaceMarker",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 774.62548828125,
-            "action": "PhotographOverall",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 780.4705200195313,
-            "action": "PhotographMidRange",
-            "evidenceId": "E06",
             "correct": false,
             "mistake": "StepOutOfOrder",
-            "note": "Take the overall photograph first."
+            "note": "Mark and photograph the surface before powdering.",
+            "value": -1.0
         },
         {
-            "time": 831.136474609375,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E06",
-            "correct": false,
-            "mistake": "CloseUpWithoutPriorPhotos",
-            "note": "Take the overall and mid-range photographs first."
-        },
-        {
-            "time": 840.4518432617188,
-            "action": "PhotographOverall",
-            "evidenceId": "E06",
+            "time": 142.3096466064453,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E01",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 0.5758515000343323
         },
         {
-            "time": 847.5366821289063,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E06",
-            "correct": false,
-            "mistake": "CloseUpWithoutPriorPhotos",
-            "note": "Take the overall and mid-range photographs first."
-        },
-        {
-            "time": 860.3585815429688,
-            "action": "PhotographMidRange",
-            "evidenceId": "E06",
+            "time": 152.67921447753907,
+            "action": "LiftPrint",
+            "evidenceId": "E01",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 867.2291259765625,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 884.8055419921875,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 902.2276611328125,
-            "action": "CollectItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 936.1044311523438,
+            "time": 181.31051635742188,
             "action": "PackageItem",
-            "evidenceId": "E06",
-            "correct": false,
-            "mistake": "WrongPackaging",
-            "note": "The dropped leather glove should be packaged in a paper bag."
-        },
-        {
-            "time": 938.1084594726563,
-            "action": "PackageItem",
-            "evidenceId": "E06",
-            "correct": false,
-            "mistake": "WrongPackaging",
-            "note": "The dropped leather glove should be packaged in a paper bag."
-        },
-        {
-            "time": 939.5836181640625,
-            "action": "PackageItem",
-            "evidenceId": "E06",
+            "evidenceId": "E01",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 964.1321411132813,
+            "time": 189.3826446533203,
             "action": "SealPackage",
-            "evidenceId": "E06",
+            "evidenceId": "E01",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 1017.9509887695313,
+            "time": 213.63658142089845,
             "action": "DiscoverItem",
             "evidenceId": "E02",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 1158.167236328125,
+            "time": 221.28009033203126,
             "action": "PlaceMarker",
             "evidenceId": "E02",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 1188.6180419921875,
+            "time": 229.88845825195313,
             "action": "PhotographOverall",
             "evidenceId": "E02",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 2.727318286895752
         },
         {
-            "time": 1190.8946533203125,
+            "time": 240.1879119873047,
             "action": "PhotographMidRange",
             "evidenceId": "E02",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 0.7572306990623474
         },
         {
-            "time": 1209.61328125,
+            "time": 252.64988708496095,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.498753160238266
+        },
+        {
+            "time": 259.13037109375,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 283.15679931640627,
+            "action": "DevelopPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 290.1123352050781,
+            "action": "PhotographDevelopedPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.36648139357566836
+        },
+        {
+            "time": 298.85205078125,
+            "action": "LiftPrint",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 324.76123046875,
+            "action": "PackageItem",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 333.154541015625,
+            "action": "SealPackage",
+            "evidenceId": "E02",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 351.4496154785156,
+            "action": "DiscoverItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 357.62823486328127,
+            "action": "PlaceMarker",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 366.68218994140627,
+            "action": "PhotographOverall",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.10330867767334
+        },
+        {
+            "time": 376.214111328125,
+            "action": "PhotographMidRange",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.7107207775115967
+        },
+        {
+            "time": 385.6405029296875,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.5386224985122681
+        },
+        {
+            "time": 392.2143859863281,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 400.2191467285156,
+            "action": "CollectItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 415.2478942871094,
+            "action": "PackageItem",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 424.47869873046877,
+            "action": "SealPackage",
+            "evidenceId": "E03",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 453.04638671875,
+            "action": "DiscoverItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 459.19976806640627,
+            "action": "PlaceMarker",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 466.7681579589844,
+            "action": "PhotographOverall",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.8819435834884644
+        },
+        {
+            "time": 476.7842102050781,
+            "action": "PhotographMidRange",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 1.4177312850952149
+        },
+        {
+            "time": 488.8477783203125,
+            "action": "PhotographCloseUp",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 0.27625709772109988
+        },
+        {
+            "time": 495.3592834472656,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 502.2903137207031,
+            "action": "CollectItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 520.0363159179688,
+            "action": "PackageItem",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 528.1198120117188,
+            "action": "SealPackage",
+            "evidenceId": "E04",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 550.5843505859375,
             "action": "DiscoverItem",
             "evidenceId": "E05",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 1272.7208251953125,
+            "time": 560.1729736328125,
+            "action": "PlaceMarker",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 566.266357421875,
+            "action": "PhotographOverall",
+            "evidenceId": "E05",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": 2.4256558418273927
+        },
+        {
+            "time": 573.9692993164063,
             "action": "PhotographMidRange",
-            "evidenceId": "E02",
+            "evidenceId": "E05",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 0.7418686151504517
         },
         {
-            "time": 1285.9534912109375,
+            "time": 581.5016479492188,
             "action": "PhotographCloseUp",
-            "evidenceId": "E02",
+            "evidenceId": "E05",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 0.2551003694534302
         },
         {
-            "time": 1314.5830078125,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        }
-    ]
-},
-{
-    "sessionId": "80f88f01",
-    "mode": "Assessment",
-    "startedAt": "2026-12-12T12:51:42",
-    "events": [
-        {
-            "time": 0.0,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": false,
-            "mistake": "EnteredWithoutSigningLog",
-            "note": "Sign the scene entry log first."
-        },
-        {
-            "time": 0.0,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
+            "time": 602.85546875,
             "action": "DiscoverItem",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 611.2747802734375,
             "action": "PlaceMarker",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 617.5319213867188,
             "action": "PhotographOverall",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 2.0856106281280519
         },
         {
-            "time": 0.0,
+            "time": 624.5824584960938,
             "action": "PhotographMidRange",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 0.9050694108009338
         },
         {
-            "time": 0.0,
+            "time": 632.9810180664063,
             "action": "PhotographCloseUp",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": 0.31821802258491518
         },
         {
-            "time": 0.0,
+            "time": 641.3925170898438,
+            "action": "ChangeGloves",
+            "evidenceId": "",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 647.129150390625,
             "action": "CollectItem",
             "evidenceId": "E06",
             "correct": true,
             "mistake": "",
-            "note": ""
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 666.0462646484375,
             "action": "PackageItem",
             "evidenceId": "E06",
-            "correct": false,
-            "mistake": "WrongPackaging",
-            "note": "The dropped leather glove should be packaged in a paper bag."
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
         },
         {
-            "time": 0.0,
+            "time": 674.9484252929688,
+            "action": "SealPackage",
+            "evidenceId": "E06",
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
+        },
+        {
+            "time": 696.5671997070313,
             "action": "SubmitCase",
             "evidenceId": "",
-            "correct": false,
-            "mistake": "SubmittedIncomplete",
-            "note": "Some evidence has not been found, or is not packaged and sealed yet."
+            "correct": true,
+            "mistake": "",
+            "note": "",
+            "value": -1.0
         }
     ]
-},
-{
-    "sessionId": "a4cbd70a",
-    "mode": "Training",
-    "startedAt": "2026-12-10T15:45:26",
-    "events": [
-        {
-            "time": 32.95507049560547,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": false,
-            "mistake": "EnteredWithoutSigningLog",
-            "note": "You must sign the entry log and put on gloves, mask and overshoes before entering the scene."
-        }
-    ]
-},
-{
-    "sessionId": "b936a565",
-    "mode": "Training",
-    "startedAt": "2026-12-12T12:48:53",
-    "events": [
-        {
-            "time": 0.0,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DevelopPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographDevelopedPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "LiftPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DevelopPrint",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographDevelopedPrint",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "LiftPrint",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E02",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "CollectItem",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E03",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "CollectItem",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E04",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E05",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E05",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E05",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E05",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E05",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "CollectItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "SealPackage",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "ChangeGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        }
-    ]
-},
-{
-    "sessionId": "bbbc0a5c",
-    "mode": "Training",
-    "startedAt": "2026-12-12T11:42:24",
-    "events": [
-        {
-            "time": 12.019655227661133,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 22.295656204223634,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 23.762187957763673,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 25.843505859375,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 40.79042434692383,
-            "action": "DiscoverItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 64.11077117919922,
-            "action": "PlaceMarker",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        }
-    ]
-},
-{
-    "sessionId": "bc0393f9",
-    "mode": "Training",
-    "startedAt": "2026-12-12T11:45:34",
-    "events": [
-        {
-            "time": 24.060476303100587,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 31.207073211669923,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 32.807212829589847,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 34.29871368408203,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 42.55419921875,
-            "action": "DiscoverItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 75.06827545166016,
-            "action": "PlaceMarker",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 106.01339721679688,
-            "action": "PhotographOverall",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 128.6649169921875,
-            "action": "PhotographMidRange",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        }
-    ]
-},
-{
-    "sessionId": "c0ea3b05",
-    "mode": "Training",
-    "startedAt": "2026-12-12T11:51:51",
-    "events": [
-        {
-            "time": 10.176411628723145,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 20.28575897216797,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 22.008729934692384,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 23.20104217529297,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 50.50172805786133,
-            "action": "DiscoverItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 108.11238861083985,
-            "action": "PlaceMarker",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 222.0247039794922,
-            "action": "DiscoverItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 268.52752685546877,
-            "action": "PhotographOverall",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 272.762939453125,
-            "action": "PhotographMidRange",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 281.896484375,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 411.17413330078127,
-            "action": "DevelopPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 413.30548095703127,
-            "action": "DevelopPrint",
-            "evidenceId": "E01",
-            "correct": false,
-            "mistake": "OverPowdered",
-            "note": "Too much powder: the ridge detail is filling in."
-        },
-        {
-            "time": 448.01739501953127,
-            "action": "PhotographDevelopedPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 609.5634765625,
-            "action": "LiftPrint",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 735.7654418945313,
-            "action": "PackageItem",
-            "evidenceId": "E01",
-            "correct": false,
-            "mistake": "WrongPackaging",
-            "note": "The fingerprint on the wine glass should be packaged in a paper bag."
-        },
-        {
-            "time": 735.8421630859375,
-            "action": "PackageItem",
-            "evidenceId": "E01",
-            "correct": false,
-            "mistake": "WrongPackaging",
-            "note": "The fingerprint on the wine glass should be packaged in a paper bag."
-        },
-        {
-            "time": 743.5516967773438,
-            "action": "PackageItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        }
-    ]
-},
-{
-    "sessionId": "c634b49e",
-    "mode": "Assessment",
-    "startedAt": "2026-12-12T12:48:57",
-    "events": [
-        {
-            "time": 0.0,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": false,
-            "mistake": "EnteredWithoutSigningLog",
-            "note": "Sign the scene entry log first."
-        },
-        {
-            "time": 0.0,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "DiscoverItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PlaceMarker",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographOverall",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographMidRange",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PhotographCloseUp",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "CollectItem",
-            "evidenceId": "E06",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 0.0,
-            "action": "PackageItem",
-            "evidenceId": "E06",
-            "correct": false,
-            "mistake": "WrongPackaging",
-            "note": "The dropped leather glove should be packaged in a paper bag."
-        },
-        {
-            "time": 0.0,
-            "action": "SubmitCase",
-            "evidenceId": "",
-            "correct": false,
-            "mistake": "SubmittedIncomplete",
-            "note": "Some evidence has not been found, or is not packaged and sealed yet."
-        }
-    ]
-},
-{
-    "sessionId": "e0f039ad",
-    "mode": "Training",
-    "startedAt": "2026-12-12T11:32:52",
-    "events": [
-        {
-            "time": 27.765522003173829,
-            "action": "SignEntryLog",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 36.8826789855957,
-            "action": "PutOnGloves",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 38.76279067993164,
-            "action": "PutOnMask",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 39.83009719848633,
-            "action": "PutOnOvershoes",
-            "evidenceId": "",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 50.066226959228519,
-            "action": "DiscoverItem",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 77.23229217529297,
-            "action": "PlaceMarker",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 233.74185180664063,
-            "action": "PhotographOverall",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 249.3268280029297,
-            "action": "PhotographOverall",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 255.71060180664063,
-            "action": "PhotographOverall",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        },
-        {
-            "time": 262.9915771484375,
-            "action": "PhotographOverall",
-            "evidenceId": "E01",
-            "correct": true,
-            "mistake": "",
-            "note": ""
-        }
-    ]
-},
-{
-    "sessionId": "e347ad3f",
-    "mode": "Training",
-    "startedAt": "2026-12-10T15:44:36",
-    "events": []
 }];
-const GENERATED = "12 Dec 2026, 13:26";
+const GENERATED = "12 Dec 2026, 15:46";
 
 const STAGES = [
   ["Scene entry & PPE", ["SignEntryLog","PutOnGloves","PutOnMask","PutOnOvershoes"]],
@@ -3227,8 +4066,8 @@ function hover(node, html) { node.addEventListener("mousemove", e => showTip(e, 
 let selected = null;
 
 function filtered() {
-  const m = fMode.value, p = fPlayer.value, d = fDone.value;
-  return SESSIONS.filter(s => (!m || s.mode === m) && (!p || s.player === p) && (!d || s.submitted));
+  const m = fMode.value, p = fPlayer.value, d = fDone.value, src = fSrc.value;
+  return SESSIONS.filter(s => (!m || s.mode === m) && (!p || s.player === p) && (!d || s.submitted) && (!src || (src === "sim") === !!s.simulated));
 }
 
 function hbar(host, rows, opts = {}) {
@@ -3376,21 +4215,22 @@ function drawTimeline(s) {
 }
 
 function drawTable(S) {
-  const rows = S.map((s, i) => `<tr data-i="${i}"><td>${s.player}</td><td><span class="pill">${s.mode}</span></td><td>${(s.startedAt || "").replace("T", " ")}</td><td class="num">${fmtTime(s.durationSeconds)}</td><td class="num">${s.mistakes}</td><td class="num">${Math.round(s.evidenceRecovered * 6)}/6</td><td class="num">${Math.round(s.score * 100)}%</td><td class="num">${s.grade}</td><td>${s.submitted ? "Yes" : "No"}</td></tr>`).join("");
-  tSessions.innerHTML = `<thead><tr><th>Player</th><th>Mode</th><th>Started</th><th class="num">Time</th><th class="num">Mistakes</th><th class="num">Evidence</th><th class="num">Score</th><th class="num">Grade</th><th>Submitted</th></tr></thead><tbody>${rows || `<tr><td colspan="9" class="empty">No sessions for this selection.</td></tr>`}</tbody>`;
+  const rows = S.map((s, i) => `<tr data-i="${i}"><td>${s.player}</td><td><span class="pill">${s.mode}</span></td><td>${(s.startedAt || "").replace("T", " ")}</td><td class="num">${fmtTime(s.durationSeconds)}</td><td class="num">${s.mistakes}</td><td class="num">${Math.round(s.evidenceRecovered * 6)}/6</td><td class="num">${Math.round(s.score * 100)}%</td><td class="num">${s.grade}</td><td>${s.submitted ? "Yes" : "No"}</td><td>${s.simulated ? "Simulated persona" : "Played"}</td></tr>`).join("");
+  tSessions.innerHTML = `<thead><tr><th>Player</th><th>Mode</th><th>Started</th><th class="num">Time</th><th class="num">Mistakes</th><th class="num">Evidence</th><th class="num">Score</th><th class="num">Grade</th><th>Submitted</th><th>Source</th></tr></thead><tbody>${rows || `<tr><td colspan="10" class="empty">No sessions for this selection.</td></tr>`}</tbody>`;
   tSessions.querySelectorAll("tbody tr[data-i]").forEach(tr => tr.addEventListener("click", () => { selected = S[+tr.dataset.i]; drawTimeline(selected); highlightRow(); }));
 }
 function highlightRow() { const S = filtered(); tSessions.querySelectorAll("tbody tr[data-i]").forEach(tr => tr.classList.toggle("sel", S[+tr.dataset.i] === selected)); }
 
 // ---- setup
-const fMode = document.getElementById("fMode"), fPlayer = document.getElementById("fPlayer"), fDone = document.getElementById("fDone");
+const fMode = document.getElementById("fMode"), fPlayer = document.getElementById("fPlayer"), fDone = document.getElementById("fDone"), fSrc = document.getElementById("fSrc");
 const cMistakes = document.getElementById("cMistakes"), cStages = document.getElementById("cStages"), cScores = document.getElementById("cScores"),
       cItems = document.getElementById("cItems"), cPhotos = document.getElementById("cPhotos"), cTimeline = document.getElementById("cTimeline"),
       tSessions = document.getElementById("tSessions"), tlNote = document.getElementById("tlNote");
 SESSIONS.sort((a, b) => (a.startedAt || "").localeCompare(b.startedAt || ""));
 [...new Set(SESSIONS.map(s => s.player))].sort().forEach(p => fPlayer.add(new Option(p, p)));
-document.getElementById("sub").textContent = `${SESSIONS.length} session${SESSIONS.length === 1 ? "" : "s"} loaded from the session files saved by the game · generated ${GENERATED}`;
-[fMode, fPlayer, fDone].forEach(f => f.addEventListener("change", render));
+const nSim = SESSIONS.filter(s => s.simulated).length;
+document.getElementById("sub").textContent = `${SESSIONS.length} session${SESSIONS.length === 1 ? "" : "s"} loaded from the session files saved by the game${nSim ? ` (${nSim} simulated persona session${nSim === 1 ? "" : "s"})` : ""} · generated ${GENERATED}`;
+[fMode, fPlayer, fDone, fSrc].forEach(f => f.addEventListener("change", render));
 addEventListener("resize", () => { clearTimeout(window._r); window._r = setTimeout(render, 120); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
 render();

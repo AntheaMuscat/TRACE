@@ -48,10 +48,48 @@ namespace Trace.EditorTools
             if (!EditorUtility.DisplayDialog("TRACE",
                     $"Move {files.Count} session files into an archive folder so the dashboard starts empty?\n\nNothing is deleted.", "Archive", "Cancel"))
                 return;
+            Archive(files);
+        }
+
+        static void Archive(List<string> files)
+        {
             string dir = Path.Combine(SessionDir, "archive", DateTime.Now.ToString("yyyyMMdd_HHmmss"));
             Directory.CreateDirectory(dir);
             foreach (var f in files) File.Move(f, Path.Combine(dir, Path.GetFileName(f)));
             Debug.Log($"[TRACE] Archived {files.Count} session files to {dir}");
+        }
+
+        /// <summary>Plays every hypothetical persona through the case in Play mode, then opens the dashboard.</summary>
+        [MenuItem("TRACE/Analytics/Run Persona Simulation", priority = 60)]
+        static void RunPersonas()
+        {
+            if (EditorApplication.isPlaying) { EditorUtility.DisplayDialog("TRACE", "Stop Play mode first.", "OK"); return; }
+            var files = SessionFiles(SessionDir).ToList();
+            if (files.Count > 0)
+            {
+                int choice = EditorUtility.DisplayDialogComplex("TRACE – persona simulation",
+                    $"There are {files.Count} existing session files. Archive them first, so the dashboard shows only the persona sessions? Nothing is deleted.",
+                    "Archive and run", "Cancel", "Keep them and run");
+                if (choice == 1) return;
+                if (choice == 0) Archive(files);
+            }
+            if (!UnityEditor.SceneManagement.EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/TRACE/Scenes/CrimeScene.unity");
+            SessionState.SetBool(Trace.Testing.PersonaSimulation.FlagKey, true);
+            EditorApplication.EnterPlaymode();
+        }
+
+        [InitializeOnLoadMethod]
+        static void WatchForPersonaRunEnd()
+        {
+            EditorApplication.playModeStateChanged += state =>
+            {
+                if (state == PlayModeStateChange.EnteredEditMode && SessionState.GetBool("TRACE_PERSONA_OPEN_DASHBOARD", false))
+                {
+                    SessionState.SetBool("TRACE_PERSONA_OPEN_DASHBOARD", false);
+                    EditorApplication.delayCall += OpenDashboard;
+                }
+            };
         }
 
         static IEnumerable<string> SessionFiles(string dir) =>
@@ -106,9 +144,9 @@ namespace Trace.EditorTools
         static void WriteCsv(List<ProcedureSession> sessions)
         {
             var sb = new StringBuilder();
-            sb.AppendLine("sessionId,player,mode,startedAt,submitted,durationSeconds,correctActions,mistakes,accuracy,evidenceRecovered,score,grade");
+            sb.AppendLine("sessionId,player,simulated,mode,startedAt,submitted,durationSeconds,correctActions,mistakes,accuracy,evidenceRecovered,score,grade");
             foreach (var s in sessions)
-                sb.AppendLine(string.Join(",", Csv(s.sessionId), Csv(s.player), Csv(s.mode), Csv(s.startedAt), s.submitted ? "1" : "0",
+                sb.AppendLine(string.Join(",", Csv(s.sessionId), Csv(s.player), s.simulated ? "1" : "0", Csv(s.mode), Csv(s.startedAt), s.submitted ? "1" : "0",
                     F(s.durationSeconds), s.correctActions, s.mistakes, F(s.accuracy), F(s.evidenceRecovered), F(s.score), Csv(s.grade)));
             File.WriteAllText(Path.Combine(OutputDir, "trace_sessions.csv"), sb.ToString(), new UTF8Encoding(false));
 

@@ -81,6 +81,7 @@ tbody tr { cursor: pointer; }
     <label>Mode<select id="fMode"><option value="">All modes</option><option>Training</option><option>Assessment</option></select></label>
     <label>Player / persona<select id="fPlayer"><option value="">All players</option></select></label>
     <label>Sessions<select id="fDone"><option value="">All sessions</option><option value="1">Submitted only</option></select></label>
+    <label>Source<select id="fSrc"><option value="">Played and simulated</option><option value="sim">Simulated personas</option><option value="real">Played sessions</option></select></label>
   </div>
 
   <div class="tiles" id="tiles"></div>
@@ -187,8 +188,8 @@ function hover(node, html) { node.addEventListener("mousemove", e => showTip(e, 
 let selected = null;
 
 function filtered() {
-  const m = fMode.value, p = fPlayer.value, d = fDone.value;
-  return SESSIONS.filter(s => (!m || s.mode === m) && (!p || s.player === p) && (!d || s.submitted));
+  const m = fMode.value, p = fPlayer.value, d = fDone.value, src = fSrc.value;
+  return SESSIONS.filter(s => (!m || s.mode === m) && (!p || s.player === p) && (!d || s.submitted) && (!src || (src === "sim") === !!s.simulated));
 }
 
 function hbar(host, rows, opts = {}) {
@@ -336,21 +337,22 @@ function drawTimeline(s) {
 }
 
 function drawTable(S) {
-  const rows = S.map((s, i) => `<tr data-i="${i}"><td>${s.player}</td><td><span class="pill">${s.mode}</span></td><td>${(s.startedAt || "").replace("T", " ")}</td><td class="num">${fmtTime(s.durationSeconds)}</td><td class="num">${s.mistakes}</td><td class="num">${Math.round(s.evidenceRecovered * 6)}/6</td><td class="num">${Math.round(s.score * 100)}%</td><td class="num">${s.grade}</td><td>${s.submitted ? "Yes" : "No"}</td></tr>`).join("");
-  tSessions.innerHTML = `<thead><tr><th>Player</th><th>Mode</th><th>Started</th><th class="num">Time</th><th class="num">Mistakes</th><th class="num">Evidence</th><th class="num">Score</th><th class="num">Grade</th><th>Submitted</th></tr></thead><tbody>${rows || `<tr><td colspan="9" class="empty">No sessions for this selection.</td></tr>`}</tbody>`;
+  const rows = S.map((s, i) => `<tr data-i="${i}"><td>${s.player}</td><td><span class="pill">${s.mode}</span></td><td>${(s.startedAt || "").replace("T", " ")}</td><td class="num">${fmtTime(s.durationSeconds)}</td><td class="num">${s.mistakes}</td><td class="num">${Math.round(s.evidenceRecovered * 6)}/6</td><td class="num">${Math.round(s.score * 100)}%</td><td class="num">${s.grade}</td><td>${s.submitted ? "Yes" : "No"}</td><td>${s.simulated ? "Simulated persona" : "Played"}</td></tr>`).join("");
+  tSessions.innerHTML = `<thead><tr><th>Player</th><th>Mode</th><th>Started</th><th class="num">Time</th><th class="num">Mistakes</th><th class="num">Evidence</th><th class="num">Score</th><th class="num">Grade</th><th>Submitted</th><th>Source</th></tr></thead><tbody>${rows || `<tr><td colspan="10" class="empty">No sessions for this selection.</td></tr>`}</tbody>`;
   tSessions.querySelectorAll("tbody tr[data-i]").forEach(tr => tr.addEventListener("click", () => { selected = S[+tr.dataset.i]; drawTimeline(selected); highlightRow(); }));
 }
 function highlightRow() { const S = filtered(); tSessions.querySelectorAll("tbody tr[data-i]").forEach(tr => tr.classList.toggle("sel", S[+tr.dataset.i] === selected)); }
 
 // ---- setup
-const fMode = document.getElementById("fMode"), fPlayer = document.getElementById("fPlayer"), fDone = document.getElementById("fDone");
+const fMode = document.getElementById("fMode"), fPlayer = document.getElementById("fPlayer"), fDone = document.getElementById("fDone"), fSrc = document.getElementById("fSrc");
 const cMistakes = document.getElementById("cMistakes"), cStages = document.getElementById("cStages"), cScores = document.getElementById("cScores"),
       cItems = document.getElementById("cItems"), cPhotos = document.getElementById("cPhotos"), cTimeline = document.getElementById("cTimeline"),
       tSessions = document.getElementById("tSessions"), tlNote = document.getElementById("tlNote");
 SESSIONS.sort((a, b) => (a.startedAt || "").localeCompare(b.startedAt || ""));
 [...new Set(SESSIONS.map(s => s.player))].sort().forEach(p => fPlayer.add(new Option(p, p)));
-document.getElementById("sub").textContent = `${SESSIONS.length} session${SESSIONS.length === 1 ? "" : "s"} loaded from the session files saved by the game · generated ${GENERATED}`;
-[fMode, fPlayer, fDone].forEach(f => f.addEventListener("change", render));
+const nSim = SESSIONS.filter(s => s.simulated).length;
+document.getElementById("sub").textContent = `${SESSIONS.length} session${SESSIONS.length === 1 ? "" : "s"} loaded from the session files saved by the game${nSim ? ` (${nSim} simulated persona session${nSim === 1 ? "" : "s"})` : ""} · generated ${GENERATED}`;
+[fMode, fPlayer, fDone, fSrc].forEach(f => f.addEventListener("change", render));
 addEventListener("resize", () => { clearTimeout(window._r); window._r = setTimeout(render, 120); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
 render();
