@@ -1,6 +1,6 @@
 TRACE automated test run
-Started: 2026-12-12 12:51:32   Finished: 12:52:02
-Result: 92 passed, 0 failed, 92 checks
+Started: 2026-12-12 13:25:20   Finished: 13:25:49
+Result: 94 passed, 0 failed, 94 checks
 
 1. Rules: full Training case
   [PASS] Sign the scene entry log
@@ -19,6 +19,7 @@ Result: 92 passed, 0 failed, 92 checks
   [PASS] Report shows 6 / 6 evidence recovered
   [PASS] Session file saved after submitting
   [PASS] Session file lists the actions and evidence
+  [PASS] Session file includes the outcome summary (player, grade, evidence)
 
 2. Rules: mistakes are blocked in Training
   [PASS] PPE before signing the log is blocked
@@ -69,6 +70,7 @@ Result: 92 passed, 0 failed, 92 checks
   [PASS] Cyan ruler spot shows when the close-up is due
   [PASS] Ruler spot hides once the ruler is on it
   [PASS] Close-up with the ruler on the spot is accepted
+  [PASS] Each photo logs the camera distance for the analytics
   [PASS] Powder jar exists
   [PASS] Touching the brush to the jar loads powder
   [PASS] Sweeping the loaded brush over the print develops it

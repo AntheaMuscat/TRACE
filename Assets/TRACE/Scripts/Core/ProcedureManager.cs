@@ -93,7 +93,7 @@ namespace Trace.Core
         /// Try to perform an action. Returns true if the action takes effect.
         /// Training mode returns false for a broken rule; Assessment mode still returns true.
         /// </summary>
-        public bool TryAction(ProcedureAction action, EvidenceItem item = null, PackagingType packaging = PackagingType.None)
+        public bool TryAction(ProcedureAction action, EvidenceItem item = null, PackagingType packaging = PackagingType.None, float value = -1f)
         {
             if (!Started)
             {
@@ -107,7 +107,7 @@ namespace Trace.Core
 
             if (mistake != MistakeType.None)
             {
-                EventLog.Record(action, item, mistake, reason);
+                EventLog.Record(action, item, mistake, reason, value);
                 onMistake.Invoke(mistake, reason);
                 if (m_Mode == SessionMode.Training)
                     return false;
@@ -116,7 +116,7 @@ namespace Trace.Core
 
             // Record before applying, so the final SubmitCase event is in the saved session file.
             if (mistake == MistakeType.None)
-                EventLog.Record(action, item, MistakeType.None);
+                EventLog.Record(action, item, MistakeType.None, null, value);
             Apply(action, item, packaging);
             if (mistake == MistakeType.None)
                 onCorrectAction.Invoke(action, item);
@@ -142,11 +142,11 @@ namespace Trace.Core
         }
 
         /// <summary>Record a mistake that does not come from TryAction (e.g. grabbing, over-powdering).</summary>
-        public void Flag(MistakeType mistake, EvidenceItem item, string reason, ProcedureAction action = ProcedureAction.HandleItem)
+        public void Flag(MistakeType mistake, EvidenceItem item, string reason, ProcedureAction action = ProcedureAction.HandleItem, float value = -1f)
         {
             if (!Started || Submitted)
                 return;
-            EventLog.Record(action, item, mistake, reason);
+            EventLog.Record(action, item, mistake, reason, value);
             onMistake.Invoke(mistake, reason);
             ApplyMistakeConsequence(mistake, item);
         }
@@ -265,6 +265,7 @@ namespace Trace.Core
                 case ProcedureAction.SubmitCase:
                     Submitted = true;
                     m_EndTime = Time.time;
+                    EventLog.Summarise(this, true);
                     EventLog.Save();
                     onCaseSubmitted.Invoke();
                     break;

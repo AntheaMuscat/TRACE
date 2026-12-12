@@ -1,0 +1,111 @@
+TRACE automated test run
+Started: 2026-12-12 13:25:20   Finished: 13:25:49
+Result: 94 passed, 0 failed, 94 checks
+
+1. Rules: full Training case
+  [PASS] Sign the scene entry log
+  [PASS] Gloves, mask and overshoes on
+  [PASS] Six evidence items in the scene
+  [PASS] E01 fingerprint on the wine glass: every step accepted
+  [PASS] E02 fingerprint on the safe door: every step accepted
+  [PASS] E03 fibre on the window latch: every step accepted
+  [PASS] E04 blood smear on the window sill: every step accepted
+  [PASS] E05 muddy shoe mark: every step accepted
+  [PASS] E06 dropped leather glove: every step accepted
+  [PASS] All evidence complete
+  [PASS] Submit the case
+  [PASS] No mistakes recorded
+  [PASS] Performance report shows grade A
+  [PASS] Report shows 6 / 6 evidence recovered
+  [PASS] Session file saved after submitting
+  [PASS] Session file lists the actions and evidence
+  [PASS] Session file includes the outcome summary (player, grade, evidence)
+
+2. Rules: mistakes are blocked in Training
+  [PASS] PPE before signing the log is blocked
+  [PASS] Gloves are not put on
+  [PASS] Searching without PPE is blocked
+  [PASS] Photo before placing a marker is blocked
+  [PASS] Close-up before mid-range is blocked
+  [PASS] Powdering before all photos is blocked
+  [PASS] Lifting before photographing the developed print is blocked
+  [PASS] Collecting before marking and photographing is blocked
+  [PASS] Handling a new item without changing gloves is blocked
+  [PASS] Collecting works after changing gloves
+  [PASS] Wrong packaging (plastic bag) is blocked
+  [PASS] Sealing before packaging is blocked
+  [PASS] Submitting an incomplete case is blocked
+  [PASS] Case stays open
+  [PASS] Brushing develops the safe print
+  [PASS] Brushing on after it is developed is flagged as over-powdering
+  [PASS] Over-powdering lowers print quality
+
+3. Rules: mistakes are recorded in Assessment
+  [PASS] PPE before the log is allowed in Assessment
+  [PASS] ...but recorded as a mistake
+  [PASS] Wrong packaging is allowed in Assessment
+  [PASS] ...recorded, and the item's integrity is marked compromised
+  [PASS] Incomplete case can be submitted in Assessment
+  [PASS] Exactly 3 mistakes recorded
+  [PASS] Report lists the 3 mistakes
+  [PASS] Report grade is below A
+  [PASS] Session file records the mistakes
+
+4. Scene entry zone
+  [PASS] Scene entry zone exists
+  [PASS] Walking in before signing the log is flagged
+  [PASS] Player is sent back to the hallway
+  [PASS] With log signed and PPE on, walking in is allowed
+
+5. Fingerprint chain with the real tools (E01)
+  [PASS] Looking at the wine glass for a second finds it
+  [PASS] Wine glass has a marker spot
+  [PASS] Yellow drop spot shows once the glass is found
+  [PASS] Marker released on the spot snaps in and counts
+  [PASS] Drop spot hides once marked
+  [PASS] Camera has a lens point
+  [PASS] Camera at 2.2 m takes the overall photo
+  [PASS] Camera at 1.0 m takes the mid-range photo
+  [PASS] Close-up without the ruler is flagged
+  [PASS] Cyan ruler spot shows when the close-up is due
+  [PASS] Ruler spot hides once the ruler is on it
+  [PASS] Close-up with the ruler on the spot is accepted
+  [PASS] Each photo logs the camera distance for the analytics
+  [PASS] Powder jar exists
+  [PASS] Touching the brush to the jar loads powder
+  [PASS] Sweeping the loaded brush over the print develops it
+  [PASS] Stopping once developed avoids over-powdering
+  [PASS] Close-up of the developed print is taken
+  [PASS] Tape held on the print and triggered lifts it
+  [PASS] Touching the tape to a backing card transfers the lift
+  [PASS] Backing card put into the paper bag packages it
+  [PASS] A labelled package appears
+  [PASS] Package has a solid collider and can be selected
+  [PASS] A ray from above hits the package
+  [PASS] Selecting the package seals it
+  [PASS] The package lets go after sealing, so the next press is free
+  [PASS] Only the deliberate no-ruler close-up was flagged
+
+6. Fibre, blood and glove with the real tools
+  [PASS] Tweezer tips on the fibre pick it up
+  [PASS] Tweezers put into the paper bag package the fibre
+  [PASS] Blood smear is not found before using the torch
+  [PASS] Torch has a beam
+  [PASS] Shining the ALS beam on the sill reveals and finds the smear
+  [PASS] Swab tip on the stain collects it
+  [PASS] Swab put into the paper bag packages the blood
+  [PASS] Glove can be picked up once documented
+  [PASS] Picking up the documented glove collects it
+  [PASS] Glove put into the paper bag is packaged
+  [PASS] Shoe mark is complete once marked and photographed
+  [PASS] No mistakes in this run
+
+7. Controls and grips
+  [PASS] Select is press-once to grab, press-again to drop
+  [PASS] ForensicCamera has a fixed grip with its working end forward
+  [PASS] ALSTorch has a fixed grip with its working end forward
+  [PASS] Swab has a fixed grip with its working end forward
+  [PASS] FingerprintBrush has a fixed grip with its working end forward
+  [PASS] Start panel has Training and Assessment buttons
+  [PASS] Pressing TRAINING starts a Training session
+  [PASS] Start panel hides after choosing

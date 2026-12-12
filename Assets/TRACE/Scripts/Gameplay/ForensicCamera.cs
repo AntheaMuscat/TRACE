@@ -167,11 +167,11 @@ namespace Trace.Gameplay
             bool closeUp = action == ProcedureAction.PhotographCloseUp || action == ProcedureAction.PhotographDevelopedPrint;
             if (closeUp && !ScaleRuler.IsNear(best.Center, 0.3f))
             {
-                pm.Flag(MistakeType.NoScaleInPhoto, best, "Close-up photos need the scale ruler placed next to the evidence.", action);
+                pm.Flag(MistakeType.NoScaleInPhoto, best, "Close-up photos need the scale ruler placed next to the evidence.", action, bestDist);
                 return;
             }
 
-            pm.TryAction(action, best);
+            pm.TryAction(action, best, PackagingType.None, bestDist);   // distance is logged for the analytics
         }
 
         IEnumerator FlashRoutine()

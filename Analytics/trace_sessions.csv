@@ -1,0 +1,21 @@
+sessionId,player,mode,startedAt,submitted,durationSeconds,correctActions,mistakes,accuracy,evidenceRecovered,score,grade
+09e5a5e2,,Training,2026-12-12T11:17:42,0,0,0,0,0,0,0,
+0a980491,Automated test,Assessment,2026-12-12T13:25:30,1,0,9,3,0.75,0,0.45,F
+15a74405,,Training,2026-12-12T11:25:15,0,0,0,0,0,0,0,
+16e635e8,,Training,2026-12-12T12:52:02,0,0,0,0,0,0,0,
+1c9eb708,,Training,2026-12-12T12:49:17,0,0,0,0,0,0,0,
+335e2e08,,Training,2026-12-12T12:51:38,0,0,0,0,0,0,0,
+3ef925df,,Training,2026-12-12T11:30:55,0,0,0,0,0,0,0,
+44494920,,Training,2026-12-10T15:59:01,0,0,0,0,0,0,0,
+5cd9ca74,Automated test,Training,2026-12-12T13:25:49,0,0.021,0,0,0,0,0,F
+5e886301,Automated test,Training,2026-12-12T13:25:25,1,0,60,0,1,1,1,A
+68c2715a,,Training,2026-12-12T12:09:04,0,0,0,0,0,0,0,
+80f88f01,,Assessment,2026-12-12T12:51:42,0,0,0,0,0,0,0,
+a4cbd70a,,Training,2026-12-10T15:45:26,0,0,0,0,0,0,0,
+b936a565,,Training,2026-12-12T12:48:53,0,0,0,0,0,0,0,
+bbbc0a5c,,Training,2026-12-12T11:42:24,0,0,0,0,0,0,0,
+bc0393f9,,Training,2026-12-12T11:45:34,0,0,0,0,0,0,0,
+c0ea3b05,,Training,2026-12-12T11:51:51,0,0,0,0,0,0,0,
+c634b49e,,Assessment,2026-12-12T12:48:57,0,0,0,0,0,0,0,
+e0f039ad,,Training,2026-12-12T11:32:52,0,0,0,0,0,0,0,
+e347ad3f,,Training,2026-12-10T15:44:36,0,0,0,0,0,0,0,

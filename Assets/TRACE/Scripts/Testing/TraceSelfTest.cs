@@ -60,6 +60,7 @@ namespace Trace.Testing
         IEnumerator Start()
         {
             m_StartedAt = DateTime.Now;
+            ProcedureLogger.PlayerLabel = "Automated test";   // keeps test runs separate in the analytics
             var scenarios = new List<(string, Func<IEnumerator>)>
             {
                 ("1. Rules: full Training case", RulesFullCase),
@@ -96,6 +97,7 @@ namespace Trace.Testing
             }
 
             WriteReport();
+            ProcedureLogger.PlayerLabel = "Player";
             UnityEditor.EditorApplication.isPlaying = false;
         }
 
@@ -303,6 +305,9 @@ namespace Trace.Testing
             {
                 string json = File.ReadAllText(file);
                 Check(json.Contains("SubmitCase") && json.Contains("E06"), "Session file lists the actions and evidence");
+                var saved = JsonUtility.FromJson<ProcedureSession>(json);
+                Check(saved.submitted && saved.grade == "A" && saved.evidence.Count == 6 && saved.player == "Automated test",
+                      "Session file includes the outcome summary (player, grade, evidence)", $"submitted {saved.submitted}, grade {saved.grade}, {saved.evidence.Count} items, player {saved.player}");
             }
         }
 
@@ -467,6 +472,9 @@ namespace Trace.Testing
             }
             cam.TakePhoto(); yield return null;
             Check(glass.PhotoCloseUp, "Close-up with the ruler on the spot is accepted");
+            var photoEvents = PM.EventLog.Events.Where(e => e.action.StartsWith("Photograph") && e.correct).ToList();
+            Check(photoEvents.Count >= 3 && photoEvents.All(e => e.value > 0f), "Each photo logs the camera distance for the analytics",
+                  string.Join(", ", photoEvents.Select(e => $"{e.action} {e.value:0.00} m")));
 
             // Powder brush.
             var brush = FindFirstObjectByType<FingerprintBrush>();
