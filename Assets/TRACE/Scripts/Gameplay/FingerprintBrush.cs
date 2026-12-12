@@ -24,6 +24,7 @@ namespace Trace.Gameplay
         void Awake()
         {
             m_Bristles = TraceUtil.FindRenderer(transform, "FingerprintBrush_Bristles");
+            TraceUtil.PointingGrip(GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>(), Tip);
             if (m_Bristles != null) m_BaseColor = m_Bristles.material.color;
             m_Audio = gameObject.AddComponent<AudioSource>();
             m_Audio.spatialBlend = 1f;

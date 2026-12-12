@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace Trace.Gameplay
 {
@@ -7,6 +8,29 @@ namespace Trace.Gameplay
     public static class TraceUtil
     {
         /// <summary>Finds a descendant whose name is <paramref name="name"/> (or starts with it).</summary>
+        /// <summary>
+        /// Gives a held tool a fixed grip so its working end (lens, beam, tip) always points away
+        /// from the hand, instead of keeping whatever angle it had when it was picked up.
+        /// </summary>
+        public static void PointingGrip(XRGrabInteractable grab, Vector3 workingEnd)
+        {
+            if (grab == null) return;
+            var t = grab.transform;
+            var body = t.GetComponent<Renderer>();
+            Vector3 center = body != null ? body.bounds.center : t.position;
+            Vector3 dir = workingEnd - center;
+            if (dir.sqrMagnitude < 1e-6f) return;
+            dir.Normalize();
+            Vector3 up = Mathf.Abs(Vector3.Dot(dir, Vector3.up)) < 0.95f ? Vector3.up : -t.forward;
+
+            var grip = new GameObject("Grip Point").transform;
+            grip.SetParent(t, false);
+            grip.position = center;
+            grip.rotation = Quaternion.LookRotation(dir, up);
+            grab.attachTransform = grip;
+            grab.useDynamicAttach = false;
+        }
+
         public static Transform FindChild(Transform root, string name)
         {
             return Find(root, name, true) ?? Find(root, name, false);

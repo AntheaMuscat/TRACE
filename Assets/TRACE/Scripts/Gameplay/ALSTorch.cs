@@ -30,6 +30,7 @@ namespace Trace.Gameplay
             Vector3 lensPos = m_Lens != null ? m_Lens.bounds.center : transform.position;
             Vector3 dir = body != null ? (lensPos - body.bounds.center).normalized : transform.forward;
             if (dir.sqrMagnitude < 0.01f) dir = transform.forward;
+            TraceUtil.PointingGrip(m_Grab, lensPos);
 
             var go = new GameObject("ALS Beam");
             go.transform.SetParent(transform, false);

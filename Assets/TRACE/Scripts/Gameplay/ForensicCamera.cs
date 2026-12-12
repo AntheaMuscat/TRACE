@@ -43,6 +43,7 @@ namespace Trace.Gameplay
             m_Lens.SetParent(transform, false);
             m_Lens.position = lensPos;
             m_Lens.rotation = Quaternion.LookRotation(dir, up);
+            TraceUtil.PointingGrip(m_Grab, lensPos);
 
             m_Texture = new RenderTexture(320, 240, 16) { name = "TRACE Camera View" };
             m_ViewCam = m_Lens.gameObject.AddComponent<Camera>();

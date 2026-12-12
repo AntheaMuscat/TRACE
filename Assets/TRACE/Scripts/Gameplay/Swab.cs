@@ -24,6 +24,7 @@ namespace Trace.Gameplay
             m_Carrier = GetComponent<EvidenceCarrier>();
             m_Carrier.consumeOnPackage = true;
             m_Head = TraceUtil.FindRenderer(transform, "Swab_Head");
+            TraceUtil.PointingGrip(m_Grab, Tip);
         }
 
         void OnEnable() { m_Grab.activated.AddListener(OnActivated); }
