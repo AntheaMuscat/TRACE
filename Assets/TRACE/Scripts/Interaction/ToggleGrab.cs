@@ -27,13 +27,14 @@ namespace Trace.Interaction
 
         readonly HashSet<XRBaseInputInteractor> m_Interactors = new HashSet<XRBaseInputInteractor>();
         readonly HashSet<XRSimpleInteractable> m_Buttons = new HashSet<XRSimpleInteractable>();
+        readonly HashSet<XRInteractionManager> m_Managers = new HashSet<XRInteractionManager>();
         float m_NextScan;
 
         void Update()
         {
             // Rescan now and then so interactors and buttons created later are covered too.
             if (Time.unscaledTime < m_NextScan) return;
-            m_NextScan = Time.unscaledTime + 1f;
+            m_NextScan = Time.unscaledTime + 0.5f;
 
             foreach (var i in FindObjectsByType<XRBaseInputInteractor>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
@@ -42,10 +43,23 @@ namespace Trace.Interaction
             }
 
             foreach (var b in FindObjectsByType<XRSimpleInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            {
-                if (!m_Buttons.Add(b)) continue;
-                b.selectEntered.AddListener(OnButtonPressed);
-            }
+                AddButton(b);
+
+            // Buttons created during play (such as evidence packages) are picked up the moment they register.
+            foreach (var m in FindObjectsByType<XRInteractionManager>(FindObjectsSortMode.None))
+                if (m_Managers.Add(m))
+                    m.interactableRegistered += OnInteractableRegistered;
+        }
+
+        void OnInteractableRegistered(InteractableRegisteredEventArgs args)
+        {
+            if (args.interactableObject is XRSimpleInteractable b) AddButton(b);
+        }
+
+        void AddButton(XRSimpleInteractable b)
+        {
+            if (b == null || !m_Buttons.Add(b)) return;
+            b.selectEntered.AddListener(OnButtonPressed);
         }
 
         void OnButtonPressed(SelectEnterEventArgs args)
@@ -66,6 +80,8 @@ namespace Trace.Interaction
 
         void OnDestroy()
         {
+            foreach (var m in m_Managers)
+                if (m != null) m.interactableRegistered -= OnInteractableRegistered;
             foreach (var b in m_Buttons)
                 if (b != null) b.selectEntered.RemoveListener(OnButtonPressed);
         }

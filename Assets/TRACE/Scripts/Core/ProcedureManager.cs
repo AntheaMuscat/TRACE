@@ -114,12 +114,12 @@ namespace Trace.Core
                 ApplyMistakeConsequence(mistake, item);
             }
 
+            // Record before applying, so the final SubmitCase event is in the saved session file.
+            if (mistake == MistakeType.None)
+                EventLog.Record(action, item, MistakeType.None);
             Apply(action, item, packaging);
             if (mistake == MistakeType.None)
-            {
-                EventLog.Record(action, item, MistakeType.None);
                 onCorrectAction.Invoke(action, item);
-            }
             return true;
         }
 
