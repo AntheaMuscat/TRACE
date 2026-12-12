@@ -17,13 +17,43 @@ namespace Trace.Gameplay
 
         XRSimpleInteractable m_Interactable;
         TextMeshPro m_Label;
+        Renderer[] m_Renderers;
+        MaterialPropertyBlock m_Block;
+
+        // Brightens the package while a controller ray points at it, so it is clear it can be selected.
+        void SetHighlight(bool on)
+        {
+            if (m_Renderers == null) return;
+            m_Block ??= new MaterialPropertyBlock();
+            foreach (var r in m_Renderers)
+            {
+                if (r == null || r.GetComponent<TextMeshPro>() != null) continue;
+                r.GetPropertyBlock(m_Block);
+                if (on && r.sharedMaterial != null && r.sharedMaterial.HasProperty("_BaseColor"))
+                    m_Block.SetColor("_BaseColor", r.sharedMaterial.GetColor("_BaseColor") * 1.6f);
+                else
+                    m_Block.Clear();
+                r.SetPropertyBlock(m_Block);
+            }
+        }
 
         void Start()
         {
-            if (GetComponentInChildren<Collider>() == null)
-                gameObject.AddComponent<BoxCollider>();
+            // The package is a copy of the bag or box on the packaging table, which only has thin,
+            // static mesh colliders. Swap them for one solid box so the controller ray hits it reliably.
+            foreach (var c in GetComponentsInChildren<Collider>(true)) DestroyImmediate(c);
+            var bounds = TraceUtil.WorldBounds(transform);
+            var box = gameObject.AddComponent<BoxCollider>();
+            box.center = transform.InverseTransformPoint(bounds.center);
+            var ls = transform.lossyScale;
+            box.size = new Vector3(bounds.size.x / Mathf.Max(ls.x, 1e-4f), bounds.size.y / Mathf.Max(ls.y, 1e-4f), bounds.size.z / Mathf.Max(ls.z, 1e-4f));
+            foreach (var t in GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 0;
+
             m_Interactable = gameObject.AddComponent<XRSimpleInteractable>();
             m_Interactable.selectEntered.AddListener(OnSelected);
+            m_Interactable.hoverEntered.AddListener(_ => SetHighlight(true));
+            m_Interactable.hoverExited.AddListener(_ => { if (!m_Interactable.isHovered) SetHighlight(false); });
+            m_Renderers = GetComponentsInChildren<Renderer>();
 
             var b = TraceUtil.WorldBounds(transform);
             var labelGo = new GameObject("Label");
