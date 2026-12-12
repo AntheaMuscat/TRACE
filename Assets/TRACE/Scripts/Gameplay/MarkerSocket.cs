@@ -11,6 +11,7 @@ namespace Trace.Gameplay
     /// Accepts markers only, and only once the item has been found.
     /// Once the item is found, a pulsing yellow ring shows where to drop the marker,
     /// and a marker released anywhere within <see cref="snapRadius"/> of it snaps in.
+    /// When the item is ready for a close-up photo, a cyan ring shows where to lay the scale ruler.
     /// </summary>
     public class MarkerSocket : XRSocketInteractor
     {
@@ -20,8 +21,11 @@ namespace Trace.Gameplay
         [Tooltip("Colour of the drop-spot ring shown after the item is found.")]
         public Color ringColor = new Color(1f, 0.85f, 0.1f, 0.45f);
 
-        Transform m_Ring;
-        Material m_RingMat;
+        [Tooltip("Colour of the ruler spot shown when the item needs a close-up photo.")]
+        public Color rulerColor = new Color(0.2f, 0.9f, 1f, 0.45f);
+
+        Transform m_Ring, m_RulerRing;
+        Material m_RingMat, m_RulerMat;
 
         protected override void Awake()
         {
@@ -34,43 +38,71 @@ namespace Trace.Gameplay
                 sphere.center = new Vector3(0f, 0.05f, 0f);
             }
             base.Awake();
-            CreateRing();
+            m_Ring = CreateRing("Marker Drop Spot", ringColor, out m_RingMat);
+            m_Ring.SetParent(transform, false);
+            m_Ring.localPosition = new Vector3(0f, 0.003f, 0f);
         }
 
-        void CreateRing()
+        protected override void Start()
+        {
+            base.Start();
+            if (item == null) return;
+
+            // Ruler spot: on the surface between the marker spot and the item, a little closer to the item.
+            Vector3 c = item.Center;
+            Vector3 p = Vector3.Lerp(transform.position, c, 0.6f);
+            float y = transform.position.y;
+            if (Physics.Raycast(new Vector3(p.x, c.y + 0.05f, p.z), Vector3.down, out var hit, 3f,
+                                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                y = hit.point.y;
+            m_RulerRing = CreateRing("Ruler Spot", rulerColor, out m_RulerMat);
+            m_RulerRing.position = new Vector3(p.x, y + 0.003f, p.z);
+        }
+
+        static Transform CreateRing(string name, Color color, out Material mat)
         {
             var ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            ring.name = "Marker Drop Spot";
+            ring.name = name;
             Destroy(ring.GetComponent<Collider>());
-            ring.transform.SetParent(transform, false);
-            ring.transform.localPosition = new Vector3(0f, 0.003f, 0f);
             ring.transform.localScale = new Vector3(0.14f, 0.002f, 0.14f);
-            m_RingMat = TraceUtil.TransparentUnlit(null, ringColor);
-            ring.GetComponent<Renderer>().sharedMaterial = m_RingMat;
-            m_Ring = ring.transform;
+            mat = TraceUtil.TransparentUnlit(null, color);
+            ring.GetComponent<Renderer>().sharedMaterial = mat;
             ring.SetActive(false);
+            return ring.transform;
         }
 
         protected override void OnDestroy()
         {
             base.OnDestroy();
             if (m_RingMat != null) Destroy(m_RingMat);
+            if (m_RulerMat != null) Destroy(m_RulerMat);
+            if (m_RulerRing != null) Destroy(m_RulerRing.gameObject);
         }
 
         void LateUpdate()
         {
-            if (m_Ring == null) return;
-            bool show = item != null && item.Discovered && !item.Marked && !hasSelection;
-            if (m_Ring.gameObject.activeSelf != show) m_Ring.gameObject.SetActive(show);
-            if (!show) return;
-
-            // Gentle pulse so the spot is easy to notice in the dark scene.
             float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 4f);
-            var c = ringColor;
-            c.a = Mathf.Lerp(ringColor.a * 0.4f, ringColor.a, pulse);
-            m_RingMat.SetColor("_BaseColor", c);
+
+            bool showMarker = item != null && item.Discovered && !item.Marked && !hasSelection;
+            Pulse(m_Ring, m_RingMat, ringColor, showMarker, pulse);
+
+            bool needsCloseUp = item != null && item.Marked &&
+                ((item.PhotoMidRange && !item.PhotoCloseUp) || (item.PrintDeveloped && !item.DevelopedPrintPhotographed));
+            bool showRuler = needsCloseUp && !ScaleRuler.IsNear(item.Center, ScaleRuler.CloseUpRadius);
+            Pulse(m_RulerRing, m_RulerMat, rulerColor, showRuler, pulse);
+        }
+
+        // Shows or hides a ring and gives it a gentle pulse so it is easy to notice in the dark scene.
+        static void Pulse(Transform ring, Material mat, Color color, bool show, float pulse)
+        {
+            if (ring == null) return;
+            if (ring.gameObject.activeSelf != show) ring.gameObject.SetActive(show);
+            if (!show) return;
+            var c = color;
+            c.a = Mathf.Lerp(color.a * 0.4f, color.a, pulse);
+            mat.SetColor("_BaseColor", c);
             float s = Mathf.Lerp(0.13f, 0.16f, pulse);
-            m_Ring.localScale = new Vector3(s, 0.002f, s);
+            ring.localScale = new Vector3(s, 0.002f, s);
         }
 
         static bool IsMarker(IXRInteractable interactable) =>
